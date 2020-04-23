@@ -10,7 +10,7 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
 # 배포 버전에서 설치되는 파일은
 * 실행 파일 - [[coffee_manager.exe]], [[coffee_service.exe]], [[coffee_config.exe]] , [[coffee_control.exe]]
 * 라이브러이 파일 - [[coffee_hlp_cert.dll]], [[coffee_hlp_client.dll]]
-* 초기화 파일 - [[coffee_manager.xml]], [[coffee_sevice.xml]]
+* 초기화 파일 - [[coffee_manager.xml]], [[coffee_service.xml]]
 * 인증서 관련 파일 - [[coffee_server.crt]], [[coffee_server.key]]
 * 데이타 파일 - [[device.xml]]
 
@@ -38,8 +38,8 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_config.exe]] : 플랫폼 설치, 제거시 사용하는 유틸리티.
   * [[coffee_service.exe]] : [[coffee_manager.exe]] 릐 실행 상태를 관리하는 서비스 프로그램.
 * %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x86 : 32비트 dll만
-  * [[coffee_hlp_client.dll : [[coffee_control.exe]] 에서 사용하는 dll(dynamic linked library).
-  * [[coffee_hlp_cert.dll : [[coffee_config.exe]] 에서 사용하는 dll(dynamic linked library).
+  * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 dll(dynamic linked library).
+  * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 dll(dynamic linked library).
 
 # 문제점
 * firefox 에서 사용 하려면, firefox 설정을 변경해야 함.
