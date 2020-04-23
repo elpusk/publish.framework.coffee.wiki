@@ -42,7 +42,7 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 dll(dynamic linked library).
 
 # 문제점
-* firefox 에서 사용 하려면, firefox 설정을 변경해야 함.
+* firefox 에서 사용 하려면, firefox 설정을 변경해야 함. [[coffee_config.exe]] 의 문제점을 보세요.
 
 # 현재 기능
 * USB HID 장비로 vendor defined  장비만 인식함.
