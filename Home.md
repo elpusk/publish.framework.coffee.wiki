@@ -8,7 +8,7 @@ Welcome to the publish.framework.coffee wiki!
 coffee manager 는 x86 용으로만 만들어 질 것입니다.
 
 # 배포 버전에서 설치되는 파일은
-* 실행 파일 - coffee_manager.exe, coffee_service.exe, coffee_config.exe , coffee_control.exe
+* 실행 파일 - [[coffee_manager.exe]], coffee_service.exe, coffee_config.exe , coffee_control.exe
 * 라이브러이 파일 - coffee_hlp_cert.dll, coffee_hlp_client.dll
 * 초기화 파일 - coffee_manager.xml, coffee_sevice.xml
 * 인증서 관련 파일 - coffee_server.crt, coffee_server.key
