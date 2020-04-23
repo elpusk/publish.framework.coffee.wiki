@@ -1,7 +1,7 @@
 coffee manager 의 server 와 device manager 기능을 담당하는 프로세서이다.
 
 [[coffee manager.exe]] 는 JSON 형식에 의해 클라이언트와 통신 할 것인데.
-이 프로토콜에 사용되는 데이타  이름과 값은 다음과 같다.
+# 이 프로토콜에 사용되는 데이타  이름과 값은 다음과 같다.
   - request_type : string 타입, 전송 방향.
      * "T" : 클라이언트에서 서버로 전송.
      * "R" : 서버에서 클라이언트로 전송.
@@ -44,7 +44,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * 클라이언트가 바이너리를 송신 할 때는 16진수 형태의 문자열로 표현해야 하며, 각 바이트 간 구분자는 스페이스가 될 수있고, 구분자 없으면 바이너리를 표현한 문자열의 문자수는 2의 배수가 되어야 한다. 예) 16 진수, 0x00, 0x01, 0x02, 0x03, 0x0A 바이너리 데이타를 [[coffee manager.exe]] 에 송신 할때, "000102030a" 나 "00 01 02 03 0a"로 표현해서 보내야 한다. 
 
 
-** 공용 응답  **
+# 공용 응답 
   - 수신한 패킷이 JSON 형식에 맞지 않음.
      * request_type : "R"
      * session_number : 수신값 그대로. 또는 패킷에 이 값이 없으면 0xFFFFFFFF
@@ -76,7 +76,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * data_field_type : "S"
      * data_field : string array 로 "error", "request_type"
 
-** 에러 원인 문자열 **
+# 에러 원인 문자열 
 
 서버의 응답 중 , "error" 문자열로 에러를 표시하는 경우, 문자열 배열로 "error" 와 에러 원인 문자열을 같이 주는 경우가 있는데, 현재 정의된 에러 원인 문자열은 아래와 같다.
   - "json" : 클라이언트로 부터 받은 JSON 형식 패킷에 에 문제가 있다.
@@ -91,7 +91,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
   - "device_operation": 장비와 통신 중 에러 발생.
  
 
-** 시스템 이벤트  **
+# 시스템 이벤트 
   - unplugged in device( 장비 제거 )
      * 발생 조건 : 연결이 제거된 장비가 client 에게 오픈 되어 있을 때(open 명령이 실행 되어 있을 때 )
      * 이벤트가 전송되는 곳 : 장비를 오픈한 클라이언트.
@@ -113,39 +113,37 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
           * data_field 에는 하나의 요소만 갖는 string array 로 장비의 path.
 
 
-** 단일 인스턴스 **
+# 단일 인스턴스 
 
 이 프로세서는 단일 인스턴스만 허용한다. 
 "Global\\1E4EDE9D-CFF8-4D71-A711-805FDC97C250" 라는 이름을 가진 네임디드 뮤텍스를 생성하여, 단일 인스턴스를 유지한다. 따라서 이 이름을 가진  네임디드 뮤텍스 존재 여부를 검사하면, 이 프로세서가 실행 중인 지 알 수 있다.
 
 
-** 초기화 종료 ** 
+# 초기화 종료
   * 이 프로세서는 초기화 과정이 웹소켓 모드로 종료되면 "Global\\C4FD5958-8630-4829-894D-F027B8B152CB" 라는 이름을 가진 네임디드 뮤텍스를 생성한다. 따라서 이 이름을 가진  네임디드 뮤텍스 존재 여부를 검사하면, 초기화가 종료 되었는지 알 수있다.
   * 보안 웹소켓 모드로 종료되면 "Global\\38869D39-7A98-4434-BC8F-D6245B68BA54" 라는 이름을 가진 네임디드 뮤텍스를 생성한다. 따라서 이 이름을 가진  네임디드 뮤텍스 존재 여부를 검사하면, 초기화가 종료 되었는지 알 수있다.
 
 
 
-** 초기화 파일 **
+# 초기화 파일
 
 이 프로세스는 실행시 초기화 과정에서
 
-    * "%ProgramData%\\elpusk\\00000006\\coffee_manager\\coffee_manager.xml" 파일을 읽어 초기화 하고.
+    * %ProgramData%\\elpusk\\00000006\\coffee_manager\\coffee_manager.xml 파일을 읽어 초기화 하고.
 
 
-** 로그 파일 **
-    * 로그파일 저장 폴더는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\log" 이다.
+# 로그 파일
+    * 로그파일 저장 폴더는 %ProgramData%\\elpusk\\00000006\\coffee_manager\\log 이다.
     * 생성되는 로그 파일의 이름은 MMDDHHmmss.txt 이다. 예를 들자면 2015년 3월 27일 18시 35분 28초에 이 프로세서가 실행되었고, 로그 생성이 허가 되었다면 로그 파일 이름은 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\log\\0327183528.txt" 가 된다.
     * 로그파일 폴더는 없으면 자동 생성한다.
     * 이 프로세스 실행시 자동으로 생성된지 7일이 경과 한 로그 파일은 삭제한다. ( 아직 7일이 경과 확인 못함 )
 
-** 인증서 관련 파일 ** 
-이 프로세서는 서버인증서를
-    * 릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.crt"
-    * 디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.crt"
-에 있는 것을 사용 한다.
+# 인증서 관련 파일 
+* 이 프로세서는 서버인증서를
+    *  릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.crt"
+    *  디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.crt" 에 있는 것을 사용 한다.
 
-서버인증서 개인키 파일은
-    * 릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key"
-    * 디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key"
-에 있는 것을 사용 한다.
+* 서버인증서 개인키 파일은
+    *  릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key"
+    *  디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key" 에 있는 것을 사용 한다.
 
