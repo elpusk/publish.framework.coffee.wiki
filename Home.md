@@ -1,6 +1,7 @@
 Welcome to the publish.framework.coffee wiki!
 
-coffee manager
+# coffee manager
+[무료로 최신 버전 받기](https://github.com/elpusk/publish.framework.coffee)
 
 이 프로젝트는 security websocket protocol 를 이용하여 사용자 정의 USB 장비와 통신하는 플랫폼 구현이 목적입니다.
 
