@@ -8,38 +8,38 @@ Welcome to the publish.framework.coffee wiki!
 coffee manager 는 x86 용으로만 만들어 질 것입니다.
 
 # 배포 버전에서 설치되는 파일은
-* 실행 파일 - [[coffee_manager.exe]], coffee_service.exe, coffee_config.exe , coffee_control.exe
-* 라이브러이 파일 - coffee_hlp_cert.dll, coffee_hlp_client.dll
-* 초기화 파일 - coffee_manager.xml, coffee_sevice.xml
-* 인증서 관련 파일 - coffee_server.crt, coffee_server.key
-* 데이타 파일 - device.xml
+* 실행 파일 - [[coffee_manager.exe]], [[coffee_service.exe]], [[coffee_config.exe]] , [[coffee_control.exe]]
+* 라이브러이 파일 - [[coffee_hlp_cert.dll]], [[coffee_hlp_client.dll]]
+* 초기화 파일 - [[coffee_manager.xml]], [[coffee_sevice.xml]]
+* 인증서 관련 파일 - [[coffee_server.crt]], [[coffee_server.key]]
+* 데이타 파일 - [[device.xml]]
 
 # 인스톨되면 폴더 구조는 아래와 같습니다.
 * %ProgramData%/elpusk/00000006/coffee_control/log
-  * coffee_control.exe 로그 파일 저장.
+  * [[coffee_control.exe]] 로그 파일 저장.
 * %ProgramData%/elpusk/00000006/coffee_config/log
-  * coffee_config.exe 로그 파일 저장.
+  * [[coffee_config.exe]] 로그 파일 저장.
 * %ProgramData%/elpusk/00000006/coffee_manager/
-  * coffee_manager.xml : coffee_manager.exe 초기화 파일.
+  * [[coffee_manager.xml]] : [[coffee_manager.exe]] 초기화 파일.
 * %ProgramData%/elpusk/00000006/coffee_manager/data/server/
-  * coffee_server.crt : 서버(coffee_manager.exe) 의 인증서.
-  * coffee_server.key : 서버(coffee_manager.exe) 의 개인키 파일.
+  * [[coffee_server.crt]] : 서버([[coffee_manager.exe]]) 의 인증서.
+  * [[coffee_server.key]] : 서버([[coffee_manager.exe]]) 의 개인키 파일.
 * %ProgramData%/elpusk/00000006/coffee_manager/data/filter/
-  * device.xml : coffee_manager.exe에서 사용하는 로컬 장비 필터 정의 파일.
+  * [[device.xml]] : [[coffee_manager.exe]]에서 사용하는 로컬 장비 필터 정의 파일.
 * %ProgramData%/elpusk/00000006/coffee_manager/log
-  * coffee_manager.exe 로그 파일 저장.
+  * [[coffee_manager.exe]] 로그 파일 저장.
 * %ProgramData%/elpusk/00000006/coffee_service/
-  * coffee_service.xml : coffee_service.exe 초기화 파일.
+  * [[coffee_service.xml]] : [[coffee_service.exe]] 초기화 파일.
 * %ProgramData%/elpusk/00000006/coffee_service/log
-  * coffee_service.exe 로그 파일 저장.
+  * [[coffee_service.exe]] 로그 파일 저장.
 * %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/bin/
-  * coffee_manager.exe : 서버 및 장비 관리자 파일.
-  * coffee_control.exe : coffee_manager.exe 설정 유틸리티.
-  * coffee_config.exe : 플랫폼 설치, 제거시 사용하는 유틸리티.
-  * coffee_service.exe : coffee_manager.exe 릐 실행 상태를 관리하는 서비스 프로그램.
+  * [[coffee_manager.exe]] : 서버 및 장비 관리자 파일.
+  * [[coffee_control.exe]] : [[coffee_manager.exe]] 설정 유틸리티.
+  * [[coffee_config.exe]] : 플랫폼 설치, 제거시 사용하는 유틸리티.
+  * [[coffee_service.exe]] : [[coffee_manager.exe]] 릐 실행 상태를 관리하는 서비스 프로그램.
 * %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x86 : 32비트 dll만
-  * coffee_hlp_client.dll : coffee_control.exe 에서 사용하는 dll(dynamic linked library).
-  * coffee_hlp_cert.dll : coffee_config.exe 에서 사용하는 dll(dynamic linked library).
+  * [[coffee_hlp_client.dll : [[coffee_control.exe]] 에서 사용하는 dll(dynamic linked library).
+  * [[coffee_hlp_cert.dll : [[coffee_config.exe]] 에서 사용하는 dll(dynamic linked library).
 
 # 문제점
 * firefox 에서 사용 하려면, firefox 설정을 변경해야 함.
