@@ -1,0 +1,151 @@
+coffee manager 의 server 와 device manager 기능을 담당하는 프로세서이다.
+
+[[coffee manager.exe]] 는 JSON 형식에 의해 클라이언트와 통신 할 것인데.
+이 프로토콜에 사용되는 데이타  이름과 값은 다음과 같다.
+  - request_type : string 타입, 전송 방향.
+     * "T" : 클라이언트에서 서버로 전송.
+     * "R" : 서버에서 클라이언트로 전송.
+     * "S" : 서버 내부에서 시스템 이벤트를 발생 시키기 위해 사용된다. 클라이언트는 시스템 이벤트 수신 할 것이다.
+     * "I" : 서버 내부에서 자체적으로 발생시켜 사용.
+  - session_number: 숫자 타입, 서버와 클라이언트 간에 형성된 session 번호.
+     * 16진수로 표현 했을때, 0xFFFFFFFF 가 아닌 양의 정수.
+  - packet_owner : string 타입, 현재 요청이 coffee manager 용인지, 각 장비용인지 구분.
+     * "M" : coffee manager 용.
+     * "D" : 각 장비용.
+  - device_index : 숫자 타입, 각 장비용일 경우, coffee manager에서 관리하는 해당 장비의 인덱스 값.
+     * 0 이 아닌 양의 정수.
+  - action_code : string 타입, 실행 할 요청.
+     * "U" : 서버에서 수신한 패킷에 action_code 값이 없을 때, 서버의 응답에서 사용.
+     * "E" : ** [[echo request]] ** - coffee manager 는 받은 값을 그대로 송신.
+     * "L" : ** [[get device list request]] ** - 사용 가능한 장비 리스트 얻기.
+     * "S" : ** [[control show request]] ** - [[coffee_manager.exe]] 를 화면에 표시(data_field - "show"), 또는 숨김(data_field - "hide").
+     * "P" : ** [[device plugged in notification]] ** - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.     * 
+     * "o" : ** [[device open request]] ** - 특정 장비 열기.
+     * "c" : ** [[device close request]] ** - 특정 장비 닫기. request_type 이 "S" 일 경우, 서버가 장비가 제거되어서, 자동으로 장비 닫기를 실행했다는 것을 나타냄.
+     * "s" : ** [[device send request]] ** - 특정 장비에 데이타 송신.
+     * "r" : ** [[device receive request]] ** - 특정 장비에 데이타 수신.
+     * "t" : ** [[device transmit request]] ** - 특정 장비에 데이타 송신 후 수신.
+     * "x" : ** [[device cancel request]] ** - 특정 장비에서 처리 중인 작업 취소.
+  - in_id : 숫자 타입
+     * USB HID 장비에서는 장비로 부터 수신 할 데이타 레포트 번호.
+     * HID 아닌 사용자 정의 USB 장비에서는 장비로 부터 수신 할 pipe 번호.
+     * 이 값이 미정이면 0 으로 해석한다.
+  - out_id : 숫자 타입
+     * USB HID 장비에서는 장비에게 송신 할 데이타 레포트 번호.
+     * HID 아닌 사용자 정의 USB 장비에서는 장비에게 송신 할 pipe 번호.
+     * 이 값이 미정이면 0 으로 해석한다.
+  - data_field_type : string 타입, data_field 의 값의 데이타 형식.
+     * "H" : data_field 값은 16진수로 표시된 바이너리 string.
+     * "S" : data_field 값은 string 또는 string array.
+  - data_field : string 또는 string array 또는 16진수로 표시된 바이너리 string 타입,서버와 클라이언트 간 송수신 되는 데이타.
+     * [[coffee manager.exe]] 는 바이너리 데이타를 클라이언트로 송신 할 때, 구분자 없는 문자열로 보낸다. 예) 16 진수, 0x00, 0x01, 0x02, 0x03, 0x0A 바이너리 데이타를 "000102030a" 문자열로 클라이언트로 송신.
+     * [[coffee manager.exe]] 는 문자열은 요소가 하나인 utf8 형식의 배열로 클라이언트로 송신.
+     * [[coffee manager.exe]] 는 다중 문자열은 utf8 형식의 문자열의 배열로 클라이언트로 송신.
+     * 클라이언트가 바이너리를 송신 할 때는 16진수 형태의 문자열로 표현해야 하며, 각 바이트 간 구분자는 스페이스가 될 수있고, 구분자 없으면 바이너리를 표현한 문자열의 문자수는 2의 배수가 되어야 한다. 예) 16 진수, 0x00, 0x01, 0x02, 0x03, 0x0A 바이너리 데이타를 [[coffee manager.exe]] 에 송신 할때, "000102030a" 나 "00 01 02 03 0a"로 표현해서 보내야 한다. 
+
+
+** 공용 응답  **
+  - 수신한 패킷이 JSON 형식에 맞지 않음.
+     * request_type : "R"
+     * session_number : 수신값 그대로. 또는 패킷에 이 값이 없으면 0xFFFFFFFF
+     * packet_owner : 수신값 그대로. 또는 패킷에 이 값이 없으면 "M"
+     * device_index : 수신값 그대로. 또는 패킷에 이 값이 없으면 0
+     * action_code : 수신값 그대로. 또는 패킷에 이 값이 없으면 "U"
+     * in_id : 수신값 그대로. 또는 패킷에 이 값이 없으면 0
+     * out_id : 수신값 그대로. 또는 패킷에 이 값이 없으면 0
+     * data_field_type : "S"
+     * data_field : string array 로 "error", "json"
+  - 수신한 패킷의 session 번호와 현재 처리 중인 session 번호 맞지 않음.
+     * request_type : "R"
+     * session_number : 수신값 그대로.
+     * packet_owner : 수신값 그대로.
+     * device_index : 수신값 그대로.
+     * action_code : 수신값 그대로.
+     * in_id : 수신값 그대로.
+     * out_id : 수신값 그대로.
+     * data_field_type : "S"
+     * data_field : string array 로 "error", "session"
+  - 수신한 패킷의 request_type이 "T" 가 아닐 때
+     * request_type : "R"
+     * session_number : 수신값 그대로.
+     * packet_owner : 수신값 그대로.
+     * device_index : 수신값 그대로.
+     * action_code : 수신값 그대로.
+     * in_id : 수신값 그대로.
+     * out_id : 수신값 그대로.
+     * data_field_type : "S"
+     * data_field : string array 로 "error", "request_type"
+
+** 에러 원인 문자열 **
+
+서버의 응답 중 , "error" 문자열로 에러를 표시하는 경우, 문자열 배열로 "error" 와 에러 원인 문자열을 같이 주는 경우가 있는데, 현재 정의된 에러 원인 문자열은 아래와 같다.
+  - "json" : 클라이언트로 부터 받은 JSON 형식 패킷에 에 문제가 있다.
+  - "session" : 수신한 패킷의 session 번호와 현재 처리 중인 session 번호 맞지 않음.
+  - "request_type": 수신한 패킷의 request_type이 "T" 가 아님.
+  - "device_path": 수신한 패킷에 장비 패스가 없음.
+  - "device_object": 요청된 장비는 현재 연결되 있지 않음.
+  - "action_code": 미지원 action_code.
+  - "device_open": 장비 열기 실패 또는 다른 session 에서 사용 중.
+  - "device_not_open": 장비에 대해 open 명령을 실행하지 않음.
+  - "device_close": 장비 닫기 실패, 또는 이미 닫셨음.
+  - "device_operation": 장비와 통신 중 에러 발생.
+ 
+
+** 시스템 이벤트  **
+  - unplugged in device( 장비 제거 )
+     * 발생 조건 : 연결이 제거된 장비가 client 에게 오픈 되어 있을 때(open 명령이 실행 되어 있을 때 )
+     * 이벤트가 전송되는 곳 : 장비를 오픈한 클라이언트.
+     * 이벤트 메시지 형태 : 
+          * request_type는 "S"
+          * packet_owner 는 "D"
+          * action_code 는 "c" - 자동으로 그 device 에 대해 close 가 실행됨을 표시함.
+          * data_field_type 는 "S"
+          * data_field 에는 하나의 요소만 갖는 string array 로 장비의 path.
+  - plugged in device( 장비 연결 )
+     * 발생 조건 : 새로운 장비가 연결됨.
+     * 이벤트가 전송되는 곳 : 모든 클라이언트.
+     * 이벤트 메시지 형태 : 
+          * request_type는 "S"
+          * session_number 는 0xFFFFFFFF
+          * packet_owner 는 "M"
+          * action_code 는 "P"
+          * data_field_type 는 "S"
+          * data_field 에는 하나의 요소만 갖는 string array 로 장비의 path.
+
+
+** 단일 인스턴스 **
+
+이 프로세서는 단일 인스턴스만 허용한다. 
+"Global\\1E4EDE9D-CFF8-4D71-A711-805FDC97C250" 라는 이름을 가진 네임디드 뮤텍스를 생성하여, 단일 인스턴스를 유지한다. 따라서 이 이름을 가진  네임디드 뮤텍스 존재 여부를 검사하면, 이 프로세서가 실행 중인 지 알 수 있다.
+
+
+** 초기화 종료 ** 
+  * 이 프로세서는 초기화 과정이 웹소켓 모드로 종료되면 "Global\\C4FD5958-8630-4829-894D-F027B8B152CB" 라는 이름을 가진 네임디드 뮤텍스를 생성한다. 따라서 이 이름을 가진  네임디드 뮤텍스 존재 여부를 검사하면, 초기화가 종료 되었는지 알 수있다.
+  * 보안 웹소켓 모드로 종료되면 "Global\\38869D39-7A98-4434-BC8F-D6245B68BA54" 라는 이름을 가진 네임디드 뮤텍스를 생성한다. 따라서 이 이름을 가진  네임디드 뮤텍스 존재 여부를 검사하면, 초기화가 종료 되었는지 알 수있다.
+
+
+
+** 초기화 파일 **
+
+이 프로세스는 실행시 초기화 과정에서
+
+    * "%ProgramData%\\elpusk\\00000006\\coffee_manager\\coffee_manager.xml" 파일을 읽어 초기화 하고.
+
+
+** 로그 파일 **
+    * 로그파일 저장 폴더는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\log" 이다.
+    * 생성되는 로그 파일의 이름은 MMDDHHmmss.txt 이다. 예를 들자면 2015년 3월 27일 18시 35분 28초에 이 프로세서가 실행되었고, 로그 생성이 허가 되었다면 로그 파일 이름은 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\log\\0327183528.txt" 가 된다.
+    * 로그파일 폴더는 없으면 자동 생성한다.
+    * 이 프로세스 실행시 자동으로 생성된지 7일이 경과 한 로그 파일은 삭제한다. ( 아직 7일이 경과 확인 못함 )
+
+** 인증서 관련 파일 ** 
+이 프로세서는 서버인증서를
+    * 릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.crt"
+    * 디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.crt"
+에 있는 것을 사용 한다.
+
+서버인증서 개인키 파일은
+    * 릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key"
+    * 디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key"
+에 있는 것을 사용 한다.
+
