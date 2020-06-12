@@ -16,16 +16,16 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * 0 이 아닌 양의 정수.
   - action_code : string 타입, 실행 할 요청.
      * "U" : 서버에서 수신한 패킷에 action_code 값이 없을 때, 서버의 응답에서 사용.
-     * "E" : ** [[echo request]] ** - coffee manager 는 받은 값을 그대로 송신.
-     * "L" : ** [[get device list request]] ** - 사용 가능한 장비 리스트 얻기.
-     * "S" : ** [[control show request]] ** - [[coffee_manager.exe]] 를 화면에 표시(data_field - "show"), 또는 숨김(data_field - "hide").
-     * "P" : ** [[device plugged in notification]] ** - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.     * 
-     * "o" : ** [[device open request]] ** - 특정 장비 열기.
-     * "c" : ** [[device close request]] ** - 특정 장비 닫기. request_type 이 "S" 일 경우, 서버가 장비가 제거되어서, 자동으로 장비 닫기를 실행했다는 것을 나타냄.
-     * "s" : ** [[device send request]] ** - 특정 장비에 데이타 송신.
-     * "r" : ** [[device receive request]] ** - 특정 장비에 데이타 수신.
-     * "t" : ** [[device transmit request]] ** - 특정 장비에 데이타 송신 후 수신.
-     * "x" : ** [[device cancel request]] ** - 특정 장비에서 처리 중인 작업 취소.
+     * "E" : [[echo request]] - coffee manager 는 받은 값을 그대로 송신.
+     * "L" : [[get device list request]] - 사용 가능한 장비 리스트 얻기.
+     * "S" : [[control show request]] - [[coffee_manager.exe]] 를 화면에 표시(data_field - "show"), 또는 숨김(data_field - "hide").
+     * "P" : [[device plugged in notification]] - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.     * 
+     * "o" : [[device open request]] - 특정 장비 열기.
+     * "c" : [[device close request]] - 특정 장비 닫기. request_type 이 "S" 일 경우, 서버가 장비가 제거되어서, 자동으로 장비 닫기를 실행했다는 것을 나타냄.
+     * "s" : [[device send request]] - 특정 장비에 데이타 송신.
+     * "r" : [[device receive request]] - 특정 장비에 데이타 수신.
+     * "t" : [[device transmit request]] - 특정 장비에 데이타 송신 후 수신.
+     * "x" : [[device cancel request]] - 특정 장비에서 처리 중인 작업 취소.
   - in_id : 숫자 타입
      * USB HID 장비에서는 장비로 부터 수신 할 데이타 레포트 번호.
      * HID 아닌 사용자 정의 USB 장비에서는 장비로 부터 수신 할 pipe 번호.
