@@ -14,14 +14,14 @@
       * 0 : 이 request는 장비와 상관 없으므로 "0".
     - action_code : string 타입, 실행 할 요청.
       * "F" : file operation
-    - in_id : 숫자 타입
+    - in_id : 숫자 타입.
       * USB HID 장비에서는 장비로 부터 수신 할 데이타 레포트 번호.
       * HID 아닌 사용자 정의 USB 장비에서는 장비로 부터 수신 할 pipe 번호.
       * 이 명령에서는 0
      - out_id : 숫자 타입
-      * USB HID 장비에서는 장비에게 송신 할 데이타 레포트 번호.
-      * HID 아닌 사용자 정의 USB 장비에서는 장비에게 송신 할 pipe 번호.
-      * 이 명령에서는 0
+        * USB HID 장비에서는 장비에게 송신 할 데이타 레포트 번호.
+        * HID 아닌 사용자 정의 USB 장비에서는 장비에게 송신 할 pipe 번호.
+        * 이 명령에서는 0
     - data_field_type : string 타입, data_field 의 값의 데이타 형식.
       * "H" : data_field 값은  16진수로 표시된 바이너리 string 으로 파일 데이타를 나타낸다.
       * "S" : string array 로 file operation 을 나타낸다.
