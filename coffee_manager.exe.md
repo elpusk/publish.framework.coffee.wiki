@@ -19,7 +19,8 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * "E" : [[echo request]] - coffee manager 는 받은 값을 그대로 송신.
      * "L" : [[get device list request]] - 사용 가능한 장비 리스트 얻기.
      * "S" : [[control show request]] - [[coffee_manager.exe]] 를 화면에 표시(data_field - "show"), 또는 숨김(data_field - "hide").
-     * "P" : [[device plugged in notification]] - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.     * 
+     * "P" : [[device plugged in notification]] - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.
+     * "F" : [[file operation]] - [[coffee_manager.exe 가상 드라이브]]에서 파일 작업을 한다.(v1.6 부터)
      * "o" : [[device open request]] - 특정 장비 열기.
      * "c" : [[device close request]] - 특정 장비 닫기. request_type 이 "S" 일 경우, 서버가 장비가 제거되어서, 자동으로 장비 닫기를 실행했다는 것을 나타냄.
      * "s" : [[device send request]] - 특정 장비에 데이타 송신.
@@ -136,7 +137,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
     * 로그파일 저장 폴더는 %ProgramData%\\elpusk\\00000006\\coffee_manager\\log 이다.
     * 생성되는 로그 파일의 이름은 MMDDHHmmss.txt 이다. 예를 들자면 2015년 3월 27일 18시 35분 28초에 이 프로세서가 실행되었고, 로그 생성이 허가 되었다면 로그 파일 이름은 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\log\\0327183528.txt" 가 된다.
     * 로그파일 폴더는 없으면 자동 생성한다.
-    * 이 프로세스 실행시 자동으로 생성된지 7일이 경과 한 로그 파일은 삭제한다. ( 아직 7일이 경과 확인 못함 )
+    * 이 프로세스 실행시 자동으로 생성된지 7일이 경과 한 로그 파일은 삭제한다.
 
 # 인증서 관련 파일 
 * 이 프로세서는 서버인증서를
