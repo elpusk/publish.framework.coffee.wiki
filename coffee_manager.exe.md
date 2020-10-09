@@ -27,6 +27,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * "r" : [[device receive request]] - 특정 장비에 데이타 수신.
      * "t" : [[device transmit request]] - 특정 장비에 데이타 송신 후 수신.
      * "x" : [[device cancel request]] - 특정 장비에서 처리 중인 작업 취소.
+     * "0" : [[bootloader request]] - 현재 장비가 사용 중인 bootloader 에 필요한 정보를 설정하거나 bootloader 를실행한다.(v1.7 부터)
   - in_id : 숫자 타입
      * USB HID 장비에서는 장비로 부터 수신 할 데이타 레포트 번호.
      * HID 아닌 사용자 정의 USB 장비에서는 장비로 부터 수신 할 pipe 번호.
@@ -90,7 +91,9 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
   - "device_not_open": 장비에 대해 open 명령을 실행하지 않음.
   - "device_close": 장비 닫기 실패, 또는 이미 닫셨음.
   - "device_operation": 장비와 통신 중 에러 발생.
- 
+  - "device_misformat" : 장비 펨웨어 업데이트 요청의 규격에 맞지 않음.
+  - "device_subsystem" : coffee manager 의 서부 시스템 실행 중 오류.
+  - "device_busy_for_update" : 장비 펨웨어 업데이트 중.
 
 # 시스템 이벤트 
   - unplugged in device( 장비 제거 )
