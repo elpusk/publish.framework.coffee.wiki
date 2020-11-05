@@ -28,6 +28,7 @@
       * winusb 드라이버를 사용하는 장비의 경우, class 명을 "usb" 로 한다.예) winusb 장비로 vid 0x134b, pid 0x0206, interface 0x01 은 장비 목록을 얻기 위해서 data field 는 "usb#vid_134b&pid_0206&mi_01" 이다.
       * mi가 생략되면, class, vid, pid 조건에 맞는 장비 모두를 나타낸다.
       * mi, pid 가 생략 되면, class, vid 조건에 맞는 장비 모두를 나타낸다.
+      * ~"bootloader" , "elpusk", "hid" 3개의 string array 가 오면, 현재 연결된 elpusk hid bootloader 의 path 를 반환한다.~
 
   * **클라이언트 수신**
     - request_type : string 타입, 전송 방향.
