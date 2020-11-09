@@ -65,7 +65,7 @@
 
   * **lpu237 장비의 예상 시나리오**
     - [[file_operation]] request 의 "firmware"-"create" sub request 로 firmware 파일을 coffee_manager 에 복사.
-    - [[get device list request]] 의 data_field 에 "bootloader" , "elpusk", "hid" 3개의 string array를 설정하여, 현재 연결된 [[elpusk hid bootolader]] 의 디바장비 경로를 얻는다.
+    - [[get device list request]] 의 data_field 에 "bootloader" , "elpusk", "hid" 3개의 string array를 설정하여, 현재 연결된 [[elpusk hid bootloader]] 의 디바장비 경로를 얻는다.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","_cf_bl_path_", 독립 bootloader 의 디바이스 경로 문자열. : [[elpusk hid bootloader]] 를 선택하기 위해 필요한 파라메타.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","model_name", model name 문자열. : [[elpusk hid bootloader]] 에 필요한 파라메타.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","system_version", system version 문자열  : [[elpusk hid bootloader]] 에 필요한 파라메타.(예"1.2.3.4").
