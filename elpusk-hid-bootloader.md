@@ -1,6 +1,6 @@
 **elpusk hid bootloader specification**
 
-이 문서는 LPC1343 마이크로 컨트롤러를 사용한 LPU237, LPU-207 와 LPU-208D에 적용된 부트로더의 프로토콜에 대해 기술한다.
+이 문서는 [LPC1343](https://www.nxp.com/products/processors-and-microcontrollers/arm-microcontrollers/general-purpose-mcus/lpc1300-cortex-m3/32kb-flash-8kb-sram-usb-device:LPC1343FHN33) 마이크로 컨트롤러를 사용한 LPU237, LPU-207 와 LPU-208D에 적용된 부트로더의 프로토콜에 대해 기술한다.
 
 # 기본사항
 
@@ -9,7 +9,7 @@
 - identification – VID : 0x134b, PID : 0x0243, interface : 0
 - ut report – 1개, 64 바이트 고정 크기 배열.
 - in report – 1개, 64 바이트 고정 크기 배열
-- LPC1343 마이크로 컨트롤러에서 한 sector 의 크기가 4K bytes 이고, 총 크기는 32Kbytes 이다. 그 중
+- [LPC1343](https://www.nxp.com/products/processors-and-microcontrollers/arm-microcontrollers/general-purpose-mcus/lpc1300-cortex-m3/32kb-flash-8kb-sram-usb-device:LPC1343FHN33) 마이크로 컨트롤러에서 한 sector 의 크기가 4K bytes 이고, 총 크기는 32Kbytes 이다. 그 중
   - 0 번 sector bootloader.( ehboot )
   - 1~6 sector application.
   - 7 sector application의 저장 장치로 사용
