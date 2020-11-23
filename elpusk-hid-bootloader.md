@@ -91,7 +91,7 @@ packet1 : { 10, 2, 1, 100, 마지막 100 – (64-10) 바이트 크기의 write �
 
 ### 명령 형태.
 
-{ cCmd, dwPara, wChain, wLen, sData } = { 10, 데이터를 저장 할 sector number, 보낼 총 데이터 길이, 1~64바이트의 데이터 }
+{ cCmd, dwPara, wChain, wLen, sData } = { 10, 데이터를 저장 할 sector number, 하나의 데이타가 나누어졌다는 것을 알리기 위한 체인 번호, 보낼 총 데이터 길이, 1~64바이트의 데이터 }
 
 ### 응답 형태.
 
