@@ -1,0 +1,1 @@
+어떤 중간 연결 소프트웨어 없이 윈도우즈의 기본 [API](https://ko.wikipedia.org/wiki/API) 를 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
