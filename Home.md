@@ -55,7 +55,7 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
    * [[tg_lpu237_dll.dll]] : 기존 [[tg_lpu237_dll.dll]] 을 coffee manager 기반에서 사용 할 수 있도록 수정한 lpu237 장비를 위한 라이브러리. 
 
 # 문제점
-* firefox 에서 사용 하려면, firefox 설정을 변경해야 함. [[coffee_config.exe]] 의 문제점을 보세요.
+* [firefox](https://ko.wikipedia.org/wiki/모질라_파이어폭스) 에서 사용 하려면, [firefox](https://ko.wikipedia.org/wiki/모질라_파이어폭스) 설정을 변경해야 함. [[coffee_config.exe]] 의 문제점을 보세요.
 
 # 현재 기능
 * USB HID 장비로 vendor defined  장비만 인식함.
