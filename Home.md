@@ -9,7 +9,7 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
 
 # 배포 버전에서 설치되는 파일은
 * 실행 파일 - [[coffee_manager.exe]], [[coffee_service.exe]], [[coffee_config.exe]] , [[coffee_control.exe]]
-* 라이브러이 파일 - [[coffee_hlp_cert.dll]], [[coffee_hlp_client.dll]], [[tg_lpu237_dll.dll]], cf_bl_elpusk_hid.dll, tg_lpu237_fw.dll, tg_rom.dll
+* 라이브러이 파일 - [[coffee_hlp_cert.dll]], [[coffee_hlp_client.dll]], [[tg_lpu237_dll.dll]], [[cf_bl_elpusk_hid.dll]], [[tg_lpu237_fw.dll]], [[tg_rom.dll]]
 * 초기화 파일 - [[coffee_manager.xml]], [[coffee_service.xml]]
 * 인증서 관련 파일 - [[coffee_server.crt]], [[coffee_server.key]]
 * 데이타 파일 - [[device.xml]]
@@ -41,18 +41,18 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_control.exe]] : [[coffee_manager.exe]] 설정 유틸리티.
   * [[coffee_config.exe]] : 플랫폼 설치, 제거시 사용하는 유틸리티.
   * [[coffee_service.exe]] : [[coffee_manager.exe]] 릐 실행 상태를 관리하는 서비스 프로그램.
-* %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x86 : 32비트 dll만
-  * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 dll(dynamic linked library).
-  * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 dll(dynamic linked library).
-  * tg_rom.dll : [[coffee_manager.exe]] 에서 사용하는 dll(dynamic linked library).
-  * [[tg_lpu237_dll.dll]] : 기존 tg_lpu237_dll.dll 을 coffee manager 기반에서 사용 할 수 있도록 수정한 lpu237 장비를 위한 dll(dynamic linked library). 
-  * tg_lpu237_fw.dll : lpu237 bootloader를 사용 할 수 있는 native dll. 내부적으로 tg_rom.dll를 바인딩해서 사용함.
-  * cf_bl_elpusk_hid.dll : tg_lpu237_fw.dll 를 [[coffee_manager.exe]]가 사용 할 수 있도록 해주는 bridge dll. 
-* %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x64 : 64비트 dll만
-   * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 dll(dynamic linked library).
-   * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 dll(dynamic linked library).
-   * tg_rom.dll : [[coffee_manager.exe]] 에서 사용하는 dll(dynamic linked library).
-   * [[tg_lpu237_dll.dll]] : 기존 tg_lpu237_dll.dll 을 coffee manager 기반에서 사용 할 수 있도록 수정한 lpu237 장비를 위한 라이브러리. 
+* %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x86 : 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리)만
+  * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
+  * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
+  * [[tg_rom.dll]] : [[tg_lpu237_fw.dll]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 로 rom 파일을 편하게 사용 할 수 있는 함수를 지원.
+  * [[tg_lpu237_dll.dll]] : 기존 [[tg_lpu237_dll.dll]] 을 coffee manager 기반에서 사용 할 수 있도록 수정한 lpu237 장비를 위한 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리). 
+  * [[tg_lpu237_fw.dll]] : lpu237 bootloader를 사용 할 수 있는 [[native dll]]. 내부적으로 [[tg_rom.dll]]를 바인딩해서 사용함.
+  * [[cf_bl_elpusk_hid.dll]] : [[tg_lpu237_fw.dll]] 를 [[coffee_manager.exe]]가 사용 할 수 있도록 해주는 bridge [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리). 
+* %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x64 : 64비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리)만
+   * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
+   * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
+   * [[tg_rom.dll]] : rom 파일을 편하게 사용 할 수 있는 함수를 지원하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
+   * [[tg_lpu237_dll.dll]] : 기존 [[tg_lpu237_dll.dll]] 을 coffee manager 기반에서 사용 할 수 있도록 수정한 lpu237 장비를 위한 라이브러리. 
 
 # 문제점
 * firefox 에서 사용 하려면, firefox 설정을 변경해야 함. [[coffee_config.exe]] 의 문제점을 보세요.
@@ -62,3 +62,4 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
 * ws 로 connect, disconnect, get device list, open close, send, receive, transmit, cancel 사용 가능.
 * wss 로 connect, disconnect, get device list, open close, send, receive, transmit, cancel 사용 가능.
 * 인스톨시 self-signed root ca 인증서 자동 발급 후, 자동 등록 가능.
+* [[coffee_manager.exe 가상 드라이브]]에서 파일 생성, 열기, 닫기, 저장, 삭제, 추가를 할 수 있다. 디렉토리 개념은 지원하지 않는다.
