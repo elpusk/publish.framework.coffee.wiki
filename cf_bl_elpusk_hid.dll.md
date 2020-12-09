@@ -1,0 +1,1 @@
+[[tg_lpu237_fw.dll]] 를 [[coffee_manager.exe]]가 사용 할 수 있도록 해주는 bridge [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
