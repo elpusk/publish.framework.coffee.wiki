@@ -1,0 +1,1 @@
+lpu237 bootloader를 사용 할 수 있는 [[native dll]]. 내부적으로 [[tg_rom.dll]]를 바인딩해서 사용함.
