@@ -17,7 +17,7 @@
     - device_index : 숫자 타입, 각 장비용일 경우, coffee manager에서 관리하는 해당 장비의 인덱스 값.
       * 0 이 아닌 양수 : 장비 인텍스 값.
     - action_code : string 타입, 실행 할 요청.
-      * "B" :  independent bootloader request  라는 것을 나타냄.
+      * "b" :  independent bootloader request  라는 것을 나타냄.
     - in_id : 숫자 타입
       * USB HID 장비에서는 장비로 부터 수신 할 데이타 레포트 번호.
       * HID 아닌 사용자 정의 USB 장비에서는 장비로 부터 수신 할 pipe 번호.
@@ -46,7 +46,7 @@
     - device_index : 숫자 타입, 각 장비용일 경우, coffee manager에서 관리하는 해당 장비의 인덱스 값.
       * 0 이 아닌 양수 : 장비 인텍스 값.
     - action_code : string 타입, 실행 할 요청.
-      * "B" :  independent bootloader request  라는 것을 나타냄.
+      * "b" :  independent bootloader request  라는 것을 나타냄.
     - in_id : 숫자 타입
       * USB HID 장비에서는 장비로 부터 수신 할 데이타 레포트 번호.
       * HID 아닌 사용자 정의 USB 장비에서는 장비로 부터 수신 할 pipe 번호.
