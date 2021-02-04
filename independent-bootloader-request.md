@@ -1,7 +1,7 @@
 이 request 는 독립 bootloader 실행에 필요한 정보를 설정, firmware 업데이트 실행 하는 기능을 한다.
 이 request 에 의해 firmware 업데이트 가 실행되면, [[임시 폴더]]에 이미 저장되어 있는 firmware 파일을 가지고, 장비의 firmware 를 업데이트 한다.
 
-따라서 bootloader  실행 전, firmware 파일은 저장되어 있어야 하고, firmware 를 저장하기 위해서는 [[file_operation]] request 의 firmware-create sub request 를 사용한다.
+따라서 bootloader  실행 전, firmware 파일은 저장되어 있어야 하고, firmware 를 저장하기 위해서는 [[file operation]] request 의 firmware-create sub request 를 사용한다.
 
 업데이트가 완료되면 coffee_manager 는 비록 장비가 재시작 하지 않아도, "plugged in device" 시스템 이벤트를 클라이언트에게 전송해야 한다. 물론 장비가 reset 되서 "plugged in device" 시스템 이벤트가 발생하는 bootloader 의 경우에는 추가적인 생성되는 시스템 이벤트는 없다.
 
@@ -64,13 +64,13 @@
 
 
   * **lpu237 장비의 예상 시나리오**
-    - [[file_operation]] request 의 "firmware"-"create" sub request 로 firmware 파일을 coffee_manager 에 복사.
+    - [[file operation]] request 의 "firmware"-"create" sub request 로 firmware 파일을 coffee_manager 에 복사.
     - [[get device list request]] 의 data_field 에 "bootloader" , "elpusk", "hid" 3개의 string array를 설정하여, 현재 연결된 [[elpusk hid bootloader]] 의 디바장비 경로를 얻는다.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","_cf_bl_path_", 독립 bootloader 의 디바이스 경로 문자열. : [[elpusk hid bootloader]] 를 선택하기 위해 필요한 파라메타.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","model_name", model name 문자열. : [[elpusk hid bootloader]] 에 필요한 파라메타.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","system_version", system version 문자열  : [[elpusk hid bootloader]] 에 필요한 파라메타.(예"1.2.3.4").
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "start". : bootloader 실행 시킴.
-    - firmware 업데이트가 끝나면, [[file_operation]] request 의 "firmware"-"delete" sub request 로 coffee_manager 에 복사되었던 파일을 삭제 한다.
+    - firmware 업데이트가 끝나면, [[file operation]] request 의 "firmware"-"delete" sub request 로 coffee_manager 에 복사되었던 파일을 삭제 한다.
 
 
 
