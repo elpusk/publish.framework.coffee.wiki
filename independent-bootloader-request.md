@@ -13,9 +13,9 @@
     - session_number: 숫자 타입, 서버와 클라이언트 간에 형성된 session 번호.
       * 16진수로 표현 했을때, 0xFFFFFFFF 가 아닌 양의 정수.
     - packet_owner : string 타입, 현재 요청이 coffee manager 용인지, 각 장비용인지 구분.
-      * "M" : coffee manager 용.
+      * "D" : 디바이스 용.
     - device_index : 숫자 타입, 각 장비용일 경우, coffee manager에서 관리하는 해당 장비의 인덱스 값.
-      * 0 : 이 request는 장비와 상관 없으므로 "0".
+      * 0 이 아닌 양수 : 장비 인텍스 값.
     - action_code : string 타입, 실행 할 요청.
       * "B" :  independent bootloader request  라는 것을 나타냄.
     - in_id : 숫자 타입
@@ -42,9 +42,9 @@
     - session_number: 숫자 타입, 서버와 클라이언트 간에 형성된 session 번호.
       * 16진수로 표현 했을때, 0xFFFFFFFF 가 아닌 양의 정수.
     - packet_owner : string 타입, 현재 요청이 coffee manager 용인지, 각 장비용인지 구분.
-      * "M" : coffee manager 용.
+      * "D" : 디바이스 용.
     - device_index : 숫자 타입, 각 장비용일 경우, coffee manager에서 관리하는 해당 장비의 인덱스 값.
-      * 0 : 이 request는 장비와 상관 없으므로 "0".
+      * 0 이 아닌 양수 : 장비 인텍스 값.
     - action_code : string 타입, 실행 할 요청.
       * "B" :  independent bootloader request  라는 것을 나타냄.
     - in_id : 숫자 타입
