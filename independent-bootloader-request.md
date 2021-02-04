@@ -29,7 +29,7 @@
     - data_field_type : string 타입, data_field 의 값의 데이타 형식.
       * "S" : data_field 값은 string, 특별한 명령을 실행.
     - data_field :  
-      * data_field_type 이 "S" 일 경우, data_field 값이 string array 로 첫 문자열이 "start" 이면, 설정된 bootloader 실행 명령을 장비에 전송한다.
+      * data_field_type 이 "S" 일 경우, data_field 값이 string array 로 첫 문자열이 "start" 이면, bootloader에게 firmware update 실행 명령을 장비에 전송한다.
       * data_field_type 이 "S" 일 경우, data_field 값이 string array 로 첫 문자열이 "set" 이면, 이 후 문자열을 2개씩 key-value pair 형태로 값을 저장하여, bootloader 실행에 사용 하도록 한다. key-value pair 의 종류는 bootloader 에 따라 다르다.
       * key 값이 "_cf_bl_progress_" 이고, value 가 "true" 이면, 서버는 bootloader 에 의한 firmware update 상황을 계속 클라이언트에게 전송한다.
       * key 값이 "_cf_bl_window_" 이고, value 가 "true" 이면, 서버는 독립적인 윈도우를 생성해서 firmware update 상황을 화면에 표시 한다.
@@ -65,12 +65,14 @@
 
   * **lpu237 장비의 예상 시나리오**
     - [[file operation]] request 의 "firmware"-"create" sub request 로 firmware 파일을 coffee_manager 에 복사.
-    - [[get device list request]] 의 data_field 에 "bootloader" , "elpusk", "hid" 3개의 string array를 설정하여, 현재 연결된 [[elpusk hid bootloader]] 의 디바장비 경로를 얻는다.
+    - 현재 장비의 bootloader 를 실행한다.( 현재 장비는 close 되고, 실행된 bootloader 가 인식되어야 함.)
+    - 실행된 bootloader 가 인식되면, [[get device list request]] 명령으로 bootloader 의 장비 경로를 얻는다.
+    - [[device open request]] 로 bootloader 를 오픈한다.( session 이 변경 되어서는 안된다. )
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","_cf_bl_path_", 독립 bootloader 의 디바이스 경로 문자열. : [[elpusk hid bootloader]] 를 선택하기 위해 필요한 파라메타.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","model_name", model name 문자열. : [[elpusk hid bootloader]] 에 필요한 파라메타.
     - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "set","system_version", system version 문자열  : [[elpusk hid bootloader]] 에 필요한 파라메타.(예"1.2.3.4").
-    - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "start". : bootloader 실행 시킴.
-    - firmware 업데이트가 끝나면, [[file operation]] request 의 "firmware"-"delete" sub request 로 coffee_manager 에 복사되었던 파일을 삭제 한다.
+    - 클라이언트에서 data_field_type 이 "S", data_field 는 string array로 "start". :  firmware update 시작.
+    - firmware update가 끝나면, 자동으로 firmware 가 실행되는데 이 때 [[file operation]] request 의 "firmware"-"delete" sub request 로 coffee_manager 에 복사되었던 파일을 삭제 한다.
 
 
 
