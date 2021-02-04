@@ -27,7 +27,7 @@
       * "S" : string array 로 file operation 을 나타낸다.
     - data_field : string array 로 
       * "create", file_name  이면 file_name 라는 이름을 값는 파일 생성을 한다. 동일한 이름의 파일이 있으면 에러. 생성된 파일은 현재 사용 파일로 선택된다.
-      * "firmware", "create" 이면 [[coffee_manager.exe 가상 드라이브]]의 temp 폴더에 firmware 용 파일을 자동으로 이름을 생성해서 생성을 한다. 동일한 이름의 파일이 있으면 에러. 생성된 파일은 현재 사용 파일로 선택된다.
+      * "firmware", "create" 이면 [[coffee_manager.exe 가상 드라이브]]의 temp 폴더에 [[자동 생성된 firmware 용 파일 이름]]으로 파일을 생성한다. 동일한 이름의 파일이 있으면 에러. 생성된 파일은 현재 사용 파일로 선택된다.
       * "firmware", "delete" 이면 [[coffee_manager.exe 가상 드라이브]]의 temp 폴더에 있는 현재 session의 firmware 용 파일을 삭제 한다. 그 파일이 선택 중이면 에러.
       * "open", file_name 이면 file_name 파일이 있으면 오픈하다. 해당 이름의 파일이 없으면 에러. 열린 파일은 현재 사용 파일로 선택된다. 파일 쓰시 위치가 자동으로 파일 마지막이된다.
       * "close" 현재 선택된 파일을 닫는다. 해당 이름의 파일이 없으면 에러. 해당 파일을 open 또는 create 한 적이 없으면 에러.
