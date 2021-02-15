@@ -27,7 +27,7 @@
       * "H" : data_field 값은  16진수로 표시된 바이너리 string 으로 이 요청에서는 사용 불가.
       * "S" : string array 로 advance operation 을 나타낸다.
     - data_field : string array 로 
-      * 첫 문자열이 "set_session_name" 이면, 두번째 문자열은 현재 session의 이름으로 설정된다. 현재 session 에 이름이 이미 있으면, 이 요청은 실패한다.( 이하 set_session_name 요청 )
+      * 첫 문자열이 "set_session_name" 이면, 두번째 문자열은 현재 session의 이름으로 설정된다. 만약 두번째 문자열이 없으면, session의 이름이 자동 생성되어 설정 된다. 현재 session 에 이름이 이미 있으면, 이 요청은 실패한다.( 이하 set_session_name 요청 )
       * 첫 문자열이 "get_session_name" 이면, 클라이언트는 현재 session의 이름을 응답으로 받게 된다.( 이하 get_session_name 요청 )
       * 첫 문자열이 "send_data_to_session" 이면, 두번째 문자열은 세번째 문자열을 받을 session 의 이름, 세번째 문자열은 전송 할 데이타 문자열. 두번째 문자열의 session 이름을 갖는 session 이 없으면, 이 요청은 실패한다.( 이하 send_data_to_session 요청 )
 
@@ -54,7 +54,7 @@
       * "S" : data_field 값은 string array.
     - data_field : string array 로 
       * 실행 성공하면 : 첫 문자열은 "success", 
-        - 요청이 set_session_name 이면, 두번째 문자열은 없다.
+        - 요청이 set_session_name 이면, 두번째 문자열은 설정된 session 이름을 나타내는 문자열.
         - 요청이 get_session_name 이면, 두번째 문자열은 session 이름을 나타내는 문자열.
         - 요청이 send_data_to_session 이면, 두번째 문자열은 없다.
       * 실행 실패하면 : 첫 문자열은 "error"
