@@ -22,8 +22,8 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * "S" : [[control show request]] - [[coffee_manager.exe]] 를 화면에 표시(data_field - "show"), 또는 숨김(data_field - "hide").
      * "P" : [[device plugged in notification]] - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.
      * "F" : [[file operation]] - [[coffee_manager.exe 가상 드라이브]]에서 파일 작업을 한다.(v1.6 부터)
-     * "B" : ~[[independent bootloader request]] - 부트로더 실행 명령에 의해 실행 된 것이 아닌 bootloader(independent bootloader) 에 필요한 정보를 설정하거나 firmware 업데이트를 실행 한다.(v1.8 부터)~
      * "A" : ~[[advance operation]] - 확장된 기능을 수행한다.(session 이름 설정, 이름 읽어오기)(v1.8 부터)~
+     * "b" : ~[[independent bootloader request]] - 부트로더 실행 명령에 의해 실행 된 것이 아닌 bootloader(independent bootloader) 에 필요한 정보를 설정하거나 firmware 업데이트를 실행 한다.(v1.8 부터)~
      * "o" : [[device open request]] - 특정 장비 열기.
      * "c" : [[device close request]] - 특정 장비 닫기. request_type 이 "S" 일 경우, 서버가 장비가 제거되어서, 자동으로 장비 닫기를 실행했다는 것을 나타냄.
      * "s" : [[device send request]] - 특정 장비에 데이타 송신.
