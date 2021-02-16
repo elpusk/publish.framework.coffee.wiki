@@ -68,7 +68,7 @@
     - request_type : string 타입, 전송 방향.
       * "S" : 서버 내부에서 시스템 이벤트를 발생
     - session_number: 숫자 타입, 서버와 클라이언트 간에 형성된 session 번호.
-      * 16진수로 표현 했을때, 0xFFFFFFFF 가 아닌 양의 정수. 이 응답을 수신 할 클라이언트의 session.
+      * 이 응답을 수신 할 클라이언트의 session 번호. send_data_to_all 요청의 경우 16진수로 표현 했을때, 0xFFFFFFFF
     - packet_owner : string 타입, 현재 요청이 coffee manager 용인지, 각 장비용인지 구분.
       * "M" : coffee manager 용.
     - device_index : 숫자 타입, 각 장비용일 경우, coffee manager에서 관리하는 해당 장비의 인덱스 값.
