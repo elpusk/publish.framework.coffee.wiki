@@ -21,6 +21,8 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_config.exe]] 로그 파일 저장.
 * %ProgramData%/elpusk/00000006/coffee_manager/
   * [[coffee_manager.xml]] : [[coffee_manager.exe]] 초기화 파일.
+* ~%ProgramData%/elpusk/00000006/coffee_manager/service/~ (v1.8 부터)
+  * ~엘퍼스크 외에서 개발된 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 파일들이 저장되는 곳으로 이 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 은 coffee_manager 의 [[kernel]]에 의해 사용자에게 특정 기능을 제공.~
 * %ProgramData%/elpusk/00000006/coffee_manager/data/server/
   * [[coffee_server.crt]] : 서버([[coffee_manager.exe]]) 의 인증서.
   * [[coffee_server.key]] : 서버([[coffee_manager.exe]]) 의 개인키 파일.
@@ -41,6 +43,8 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_control.exe]] : [[coffee_manager.exe]] 설정 유틸리티.
   * [[coffee_config.exe]] : 플랫폼 설치, 제거시 사용하는 유틸리티.
   * [[coffee_service.exe]] : [[coffee_manager.exe]] 릐 실행 상태를 관리하는 서비스 프로그램.
+* ~%ProgramFiles(x86)%/elpusk/00000006/coffee_manager/service/~ (v1.8 부터)
+  * ~엘퍼스크에서 개발된 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 파일들이 저장되는 곳으로 이 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 은 coffee_manager 의 [[kernel]]에 의해 사용자에게 특정 기능을 제공.~
 * %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x86 : 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리)만
   * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
   * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
