@@ -51,5 +51,6 @@
     - data_field_type : string 타입, data_field 의 값의 데이타 형식.
       * "S" : data_field 값은 string array.
     - data_field : string array 로 
-      * 각 string 은 [[kernel]]의 응답이 저장된다.
-      * 배치처리의 경우에도 각 string 은 [[kernel]]의 응답이 저장된다.
+      * 처음 string 은 올바른 명령으로 수신 했다면 "success" 가 그렇지 않으면 "error" 이 저장된다.
+      * 처음 string을 제외하고, [[kernel]]의 응답이 저장된다.
+      * 처음 string이 "success" 이면, 응답의 string array 개수는 항상 request 에서 받은 string array 개수 보다 하나 많다.
