@@ -14,6 +14,8 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
 * 인증서 관련 파일 - [[coffee_server.crt]], [[coffee_server.key]]
 * 데이타 파일 - [[device.xml]]
 
+![coffee framework 구성도](https://github.com/elpusk/publish.framework.coffee/blob/master/img/coffee_manager.jpg)
+
 # 인스톨되면 폴더 구조는 아래와 같습니다.
 * %ProgramData%/elpusk/00000006/coffee_control/log
   * [[coffee_control.exe]] 로그 파일 저장.
