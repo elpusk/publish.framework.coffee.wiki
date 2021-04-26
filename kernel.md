@@ -17,9 +17,23 @@
       - 사용 준비성공 하면 "success" 를 아니면 "error"를 반환한다.
 
 2. kernel [[service dll]] 언로드.
-   -  "unload service default/xxx.dll" 라고 전송.( xxx.dll 은 이름에 공백이 포함 될수 없다. "default/" 는 생략 가능. )
+   -  "unload service default/xxx.dll" 라고 전송.( xxx.dll 은 이름에 공백, / 이 포함 될수 없다. "default/" 는 생략 가능. )
       -  %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/service/ 폴더에 xxx.dll 있고, 인식 가능한(등록되어 있는) dll 이고, 현재 dll 이 로드되어 있으면, kernel 은 dll 를 unload 한다.
       - 사용 준비성공 하면 "success" 를 아니면 "error"를 반환한다.
-   -  "unload service 3thpart/xxx.dll" 라고 전송.( xxx.dll 은 이름에 공백이 포함 될수 없다. )
+   -  "unload service 3thpart/xxx.dll" 라고 전송.( xxx.dll 은 이름에 공백, / 이 포함 될수 없다. )
       - %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/service/  폴더에 xxx.dll 있고, 인식 가능한(등록되어 있는) dll 이면, 현재 dll 이 로드되어 있으면, kernel 은 dll 를 unload 한다.
       - 언로드성공 하면 "success" 를 아니면 "error"를 반환한다.
+
+3. kernel [[service dll]] 기능 실행.
+   -  "execute service default/xxx.dll" 라고 전송.
+      - kernel 은 로드된 [[service dll]] 중, default/xxx.dll를 찾아 xxx.dll 의 execute 라는 함수를 실행 시킨다.
+      - request 로 수신된 string array에서 "execute service default/xxx.dll" 다음에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
+      - response 의 string array 의 1번째 string는 request 자체의 수신 성공을 의미 하므로 이 경우 "success"
+      - response 의 2번째 string는 로드된 xxx.dll 를 찾아서 execute 를 실행했다는 의미로 이 경우 "success"
+      - response 의 3번째 string 부터는 execute 가 응답한  16비트 유니코드의 [[c언어 multi string]] 형식의 string 들 이 분리되어 array 를 채우게 된다.
+   -  "execute service 3thpart/xxx.dll" 라고 전송.
+      - kernel 은 로드된 [[service dll]] 중, 3thpart/xxx.dll를 찾아 xxx.dll 의 execute 라는 함수를 실행 시킨다.
+      - request 로 수신된 string array에서 "execute service 3thpart/xxx.dll" 다음에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
+      - response 의 string array 의 1번째 string는 request 자체의 수신 성공을 의미 하므로 이 경우 "success"
+      - response 의 2번째 string는 로드된 xxx.dll 를 찾아서 execute 를 실행했다는 의미로 이 경우 "success"
+      - response 의 3번째 string 부터는 execute 가 응답한  16비트 유니코드의 [[c언어 multi string]] 형식의 string 들 이 분리되어 array 를 채우게 된다.
