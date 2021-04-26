@@ -22,3 +22,4 @@
 - initialize 함수는 [[kernel]] 이 load 명령을 수행 할 때, LoadLibrary 성공 후, 자동으로 실행하는 함수로, [[service dll]] 개발자가 필요하다고 판단되는 초기화 기능을 한다.
 - uninitialize 함수는 [[kernel]] 이 이 unload 명령을 수행 할 때, FreeLibrary 직전에, 자동으로 호출하는 함수,  [[service dll]] 개발자가 dll 사용 종료 전에 필요한 정리를 한다.
 - execute 함수는 [[kernel]] 이 execute 명령을 실행 할 때, 호출되는 함수이다.
+   - execute 함수의 리턴 값으로 pss_multistring_return 에 처음 문자열이 "pending" 이면, 비동기 처리가 시작 되었고, 작업이 종료되면 결과가 클라이언트에게 전송 될 것이다. 
