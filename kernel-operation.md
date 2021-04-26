@@ -27,7 +27,7 @@
       * "H" : data_field 값은  16진수로 표시된 바이너리 string 으로 이 요청에서는 사용 불가.
       * "S" : string array 로 [[kernel]] 에 의해 해석 될 명령들
     - data_field : string array 로 
-      * 각 문자열은 [[kernel]] 에 의해 해석 될 명령으로, array 에 포함된 string 이 하나 이상이면, 배치 처리가 된다. 
+      * 각 문자열은 [[kernel]] 에 의해 해석되어 실행 된다.
 
   * **클라이언트 수신**
     - request_type : string 타입, 전송 방향.
@@ -53,4 +53,3 @@
     - data_field : string array 로 
       * 처음 string 은 올바른 명령으로 수신 했다면 "success" 가 그렇지 않으면 "error" 이 저장된다.
       * 처음 string을 제외하고, [[kernel]]의 응답이 저장된다.
-      * 처음 string이 "success" 이면, 응답의 string array 개수는 항상 request 에서 받은 string array 개수 보다 하나 많다.
