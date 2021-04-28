@@ -36,6 +36,6 @@ wchar_t *pss_multistring_return
    - n_session 는 cb 의 n_session 과 동일 한 값으로 service dll 은 coffee manager 가 제공한 값을 그냥 cb 호출시 제공한다.
    - p_user 는 콜백 함수 cb 가 실행 될 때 , 네번째 파라메타로 주어지는 값으로 사용자가 결정한다.
    - 콜백 함수 cb 가 호출될 때, 첫 인자로 주어지는 unsigned long n_result 의 값은
-      - 0x00000000 이면 처리 성공.
-      - 0x80000000 이면 처리 실패.
-      - 0x40000000 이면 처리 취소.
+      - 0x00000000 이면 처리 성공. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "success" 를 추가 해서, 클라이언트에게 송신.
+      - 0x80000000 이면 처리 실패. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "error" 를 추가 해서, 클라이언트에게 송신.
+      - 0x40000000 이면 처리 취소. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.
