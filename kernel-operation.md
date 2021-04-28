@@ -52,4 +52,9 @@
       * "S" : data_field 값은 string array.
     - data_field : string array 로 
       * 처음 string 은 올바른 명령으로 수신 했다면 "success" 가 그렇지 않으면 "error" 이 저장된다.
-      * 처음 string을 제외하고, [[kernel]]의 응답이 저장된다.
+      * 처음에 "success"이고, kernel 에 의한 요청을 실행 했으면, 두번째 string 은 "success"가 된다.
+      * 처음에 "success"이고, kernel 에 의한 요청을 실행을 실패하면, 두번째 string 은 "error"가 된다.
+      * 처음과 두번째 string을 제외하고, [[kernel]]의 응답이 저장된다.
+      * 처음에 "success"이고, 두번째도 "success" 인 상태에서, [[kernel]] 이 요청사항을 정상처리 종료 하면, 세번째 string 은 "success" 가 되고, 네 번째 부터는 추가적 응답 string 들이다.
+      * 처음에 "success"이고, 두번째도 "success" 인 상태에서, [[kernel]] 이 요청사항 비동식으로 처리를 시작하면, 세번째 string 은 "pending" 이다.
+      * 처음에 "success"이고, 두번째도 "success" 인 상태에서, [[kernel]] 이 요청사항 처리 실패하면, 세번째 string 은 "error" 이다.
