@@ -20,7 +20,7 @@ wchar_t *pss_multistring_return
 , size_t n_multistring_return_byte_unit
 , const wchar_t *pss_multistring_parameter
 , size_t n_multistring_parameter_byte_unit
-, const type_cb_execute cb, void *p_user);`
+, const type_cb_execute cb, unsigned long n_session, void *p_user);`
 
 - sd_initialize 함수는 [[kernel]] 이 load 명령을 수행 할 때, LoadLibrary 성공 후, 자동으로 실행하는 함수로, [[service dll]] 개발자가 필요하다고 판단되는 초기화 기능을 한다.
 - sd_uninitialize 함수는 [[kernel]] 이 이 unload 명령을 수행 할 때, FreeLibrary 직전에, 자동으로 호출하는 함수,  [[service dll]] 개발자가 dll 사용 종료 전에 필요한 정리를 한다.
@@ -33,7 +33,8 @@ wchar_t *pss_multistring_return
    - cb 는 execute 함수가 비동기적으로 처리 될 때(pss_multistring_return 에 처음 문자열이 "pending"), 처리가 종료 되면, 호출되는 콜백 함수.
    - cb 의 pss_multistring_response 는 cb 가 콜백 될 때, 응답으로 주어지는  [[c언어 multi string]] 형식의 값이다.
    - cb 의 n_session 는 session 번호로, coffee manager 가 제공한 값을 service dll 은 그냥 cb 호출시 제공한다.
-   - cb 의 p_user 는 콜백 함수 cb 가 실행 될 때 , 네번째 파라메타로 주어지는 값으로 사용자가 결정한다.
+   - n_session 는 cb 의 n_session 과 동일 한 값으로 service dll 은 coffee manager 가 제공한 값을 그냥 cb 호출시 제공한다.
+   - p_user 는 콜백 함수 cb 가 실행 될 때 , 네번째 파라메타로 주어지는 값으로 사용자가 결정한다.
    - 콜백 함수 cb 가 호출될 때, 첫 인자로 주어지는 unsigned long n_result 의 값은
       - 0x00000000 이면 처리 성공.
       - 0x80000000 이면 처리 실패.
