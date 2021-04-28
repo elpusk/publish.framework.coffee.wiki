@@ -13,7 +13,7 @@
 
 `void __stdcall sd_uninitialize();`
 
-`typedef void (__stdcall *type_cb_sd_execute)(unsigned long n_result, const wchar_t *pss_multistring_response, void* p_user);`
+`typedef void (__stdcall *type_cb_sd_execute)(unsigned long n_result, unsigned long n_session, const wchar_t *pss_multistring_response, void* p_user);`
 
 `void __stdcall sd_execute(
 wchar_t *pss_multistring_return
@@ -31,8 +31,9 @@ wchar_t *pss_multistring_return
    - n_multistring_parameter_byte_unit 는 pss_multistring_parameter 버퍼의 크기를 바이트 단위로 나타낸다.
    - sd_execute 함수의 리턴 값으로 pss_multistring_return 에 처음 문자열이 "pending" 이면, 비동기 처리가 시작 되었고, 작업이 종료되면 결과는 콜백 함수 cb 가 호출되어  클라이언트에게 전송 될 것이다.
    - cb 는 execute 함수가 비동기적으로 처리 될 때(pss_multistring_return 에 처음 문자열이 "pending"), 처리가 종료 되면, 호출되는 콜백 함수.
-   - pss_multistring_response 는 cb 가 콜백 될 때, 응답으로 주어지는  [[c언어 multi string]] 형식의 값이다.
-   - p_user 는 콜백 함수 cb 가 실행 될 때 , 세번째 파라메타로 주어지는 값으로 사용자가 결정한다.
+   - cb 의 pss_multistring_response 는 cb 가 콜백 될 때, 응답으로 주어지는  [[c언어 multi string]] 형식의 값이다.
+   - cb 의 n_session 는 session 번호로, coffee manager 가 제공한 값을 service dll 은 그냥 cb 호출시 제공한다.
+   - cb 의 p_user 는 콜백 함수 cb 가 실행 될 때 , 네번째 파라메타로 주어지는 값으로 사용자가 결정한다.
    - 콜백 함수 cb 가 호출될 때, 첫 인자로 주어지는 unsigned long n_result 의 값은
       - 0x00000000 이면 처리 성공.
       - 0x80000000 이면 처리 실패.
