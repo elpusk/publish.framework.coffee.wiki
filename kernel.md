@@ -38,4 +38,4 @@
       - 요청 사항 정상 처리 종료면 "success" 으로 응답.(이 string 은 응답 string array 의 3번째 문자열), 이 후에( 4번째 부터) 나오는 문자열은 추가 응답 데이터.
       - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 3번째 문자열)
       - 요청 사항이 비동기로 처리 되면, "pending"  으로 응답.(이 string 은 응답 string array 의 3번째 문자열)
-      - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
+      - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
