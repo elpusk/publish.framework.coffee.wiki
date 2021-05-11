@@ -52,5 +52,5 @@
       * "S" : data_field 값은 string array.
     - data_field : string array 로 
       * 이 요청사항을 정상처리 종료 하면, 첫 번째 string 은 "success" 가 된다.
-      * 처리 실패하며느 첫 번째 string 은 "error" 이 된다.
-      * 요청 사항이 비동식으로 처리를 시작하면, 첫번째 string 은 "pending" 이다.
+      * 처리 실패하면 첫 번째 string 은 "error" 이 된다.
+      * 요청 사항이 비동식으로 처리를 시작하면, 처리가 오래 걸리는 요청은 처리가 종료된 후 결과가 전송된다.( 동일 한 형식으로 )
