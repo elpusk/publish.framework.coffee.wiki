@@ -12,12 +12,14 @@
 `typedef int (__stdcall *type_cb_sd_execute)(unsigned long n_result, unsigned long n_session, const wchar_t *pss_multistring_response, void* p_user);`
 
 `int __stdcall sd_execute(
- const wchar_t *pss_multistring_parameter
+ unsigned long n_session
+, const wchar_t *pss_multistring_parameter
 , size_t n_multistring_parameter_byte_unit
 , const type_cb_execute cb, unsigned long n_session, void *p_user);`
 
 - sd_execute 함수는 [[kernel]] 이 execute 명령을 실행 할 때, 호출되는 함수이다.
    - 요청한 execute 명령 시작을 성공하면 1을, 실패하면 0을 반환한다.
+   - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, cb 함수를 콜백 할 때 사용 한다.
    - pss_multistring_parameter 는 [[kernel]] 에 의해 할당된 버퍼의 주소로, 함수의 파라메타가 [[c언어 multi string]] 형식으로 저장된다.
    - n_multistring_parameter_byte_unit 는 pss_multistring_parameter 버퍼의 크기를 바이트 단위로 나타낸다.
    - cb 는 execute 함수가 비동기적으로 처리 될 때, 처리가 종료 되면, 호출되는 콜백 함수.
