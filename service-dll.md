@@ -47,4 +47,5 @@
 
 - sd_cancel 함수는 동기적으로 현재 [[kernel]]이 실행 중인 service dll 의 명령을 취소 한다.
    - p_fun_sd_device_cancel 가 null 이 아니면, 내부적으로 p_fun_sd_device_cancel을 호출해서, 실행 중인 device io 도 취소 한다.
+   - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, 디버그 용도로 사용된다.
    - 취소된 sd_execute 는 콜백 함수 cb 를 n_result 값 0x40000000 를 가지고 호출 하고, 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.
