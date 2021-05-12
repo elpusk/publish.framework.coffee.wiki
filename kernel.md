@@ -38,6 +38,13 @@
          - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 1번째 문자열)
          - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
 
+   1.3. kernel [[service dll]] 취소.
+      - 취소된 execute 는 data_field 가 "cancel" 로 시작하는 string array 로 응답한다.
+      - "cancel service default/xxx.dll" 라고 전송
+         - 응답은 [[device cancel request]] 처럼 성공하면, "success", 실패 하면 "error" 가 된다.
+      - "cancel service 3thpart/xxx.dll" 라고 전송
+         - 응답은 [[device cancel request]] 처럼 성공하면, "success", 실패 하면 "error" 가 된다.
+
    1.4. kernel 장비 관련 기능.
       - "list device" 라고 전송.
          - request 로 수신된 string array에서 "list device" 다음으로, device_filter 를 나타내는 string 이 2번째 문자열이 될 수 있다.
@@ -69,5 +76,9 @@
          - request 로 수신된 string array에서 세번째 이후에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
          - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 1번째 문자열)
          - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
-
-         
+      - "cancel service default/xxx.dll" 라고 전송
+         - request 로 수신된 string array에서 "cancel service default/xxx.dll" 다음으로, cancel 사용하려는 장비의 device index 값를 나타내는 string 온다.
+         - 응답은 [[device cancel request]] 처럼 성공하면, "success", 실패 하면 "error" 가 된다.
+      - "cancel service 3thpart/xxx.dll" 라고 전송
+         - request 로 수신된 string array에서 "cancel service 3thpart/xxx.dll" 다음으로, cancel 사용하려는 장비의 device index 값를 나타내는 string 온다.
+         - 응답은 [[device cancel request]] 처럼 성공하면, "success", 실패 하면 "error" 가 된다.
