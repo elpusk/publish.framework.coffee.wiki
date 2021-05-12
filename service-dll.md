@@ -5,21 +5,34 @@
 이 dll 의 규격은 다음과 같다.
 - WIN32 정규화 dll
 - x86 용 32 비트 dll.
-- 비동기 1 개의 함수를 노출한다. 
+- 비동기 2 개의 함수를 노출한다. 
 
 프로토타입은 
+
+`typedef int(__stdcall* type_fun_sd_device_io)(unsigned long n_tx, const unsigned char* ps_tx, unsigned long* pn_rx, unsigned char* ps_rx);
+`
+
+`typedef int(__stdcall* type_fun_sd_device_cancel)();`
 
 `typedef int (__stdcall *type_cb_sd_execute)(unsigned long n_result, unsigned long n_session, const wchar_t *pss_multistring_response, void* p_user);`
 
 `int __stdcall sd_execute(
  unsigned long n_session
+, const type_fun_sd_device_io p_fun_sd_device_io
 , const wchar_t *pss_multistring_parameter
 , size_t n_multistring_parameter_byte_unit
-, const type_cb_execute cb, unsigned long n_session, void *p_user);`
+, const type_cb_execute cb
+, void *p_user);`
 
+`int __stdcall sd_cancel(
+	unsigned long n_session
+	, const type_fun_sd_device_cancel p_fun_sd_device_cancel
+);
+`
 - sd_execute 함수는 [[kernel]] 이 execute 명령을 실행 할 때, 호출되는 함수이다.
    - 요청한 execute 명령 시작을 성공하면 1을, 실패하면 0을 반환한다.
    - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, cb 함수를 콜백 할 때 사용 한다.
+   - p_fun_sd_device_io 요청한 명령이 어떤 장비를 사용하는 경우, 그 장비 입출력을 지원하는 함수의 포인터이다.
    - pss_multistring_parameter 는 [[kernel]] 에 의해 할당된 버퍼의 주소로, 함수의 파라메타가 [[c언어 multi string]] 형식으로 저장된다.
    - n_multistring_parameter_byte_unit 는 pss_multistring_parameter 버퍼의 크기를 바이트 단위로 나타낸다.
    - cb 는 execute 함수가 비동기적으로 처리 될 때, 처리가 종료 되면, 호출되는 콜백 함수.
@@ -31,3 +44,7 @@
       - 0x00000000 이면 처리 성공. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "success" 를 추가 해서, 클라이언트에게 송신.
       - 0x80000000 이면 처리 실패. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "error" 를 추가 해서, 클라이언트에게 송신.
       - 0x40000000 이면 처리 취소. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.
+
+- sd_cancel 함수는 동기적으로 현재 [[kernel]]이 실행 중인 service dll 의 명령을 취소 한다.
+   - p_fun_sd_device_cancel 가 null 이 아니면, 내부적으로 p_fun_sd_device_cancel을 호출해서, 실행 중인 device io 도 취소 한다.
+   - 취소된 sd_execute 는 콜백 함수 cb 를 n_result 값 0x40000000 를 가지고 호출 하고, 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.
