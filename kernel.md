@@ -63,7 +63,7 @@
          - 응답도 [[device open request]] 와 동일 하게 성공하면, "success", 실패 하면 "error" 가 된다.
          - 응답시 [[device open request]] 와 동일 하게 성공하면, device_index 에 0 이 아닌 양수로 통신채널이 연결된 장비의 인덱스 값.
       - "close device" 라고 전송.
-         - request 로 수신된 string array에서 "close device" 다음으로, close 하려는 장비의 device index 값를 나타내는 string 온다.
+         - [[device close request]] 와 동일 하게, device_index 에 닫으려는 장비의 device index 값이 온다.
          - [[device close request]] 와 동일한 기능 수행.
          - 응답도 [[device close request]] 와 동일 하게 성공하면, "success", 실패 하면 "error" 가 된다.
       - "execute service default/xxx.dll" 라고 전송
