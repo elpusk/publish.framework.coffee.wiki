@@ -49,4 +49,25 @@
          - 실패하면  [[get device list request]] 와 동일 하게 response 의 data_field 값은 없다.
 
 2. packet_owner 가 장비인 경우
-      - "open device
+      - request 의 device_index 에는 해당 장비의 device index 값이 설정 되어야 한다.(request 의 일반 정의 처럼)
+      - "open device" 라고 전송.
+         - request 로 수신된 string array에서 "open device" 다음으로, open 하려는 장비의 path를 나타내는 string 온다.
+         - [[device open request]] 와 동일 한 기능을 수행 한다.
+         - 응답도 [[device open request]] 와 동일 하게 성공하면, "success", 실패 하면 "error" 가 된다.
+         - 응답시 [[device open request]] 와 동일 하게 성공하면, device_index 에 0 이 아닌 양수로 통신채널이 연결된 장비의 인덱스 값.
+      - "close device" 라고 전송.
+         - request 로 수신된 string array에서 "close device" 다음으로, close 하려는 장비의 device index 값를 나타내는 string 온다.
+         - [[device close request]] 와 동일한 기능 수행.
+         - 응답도 [[device close request]] 와 동일 하게 성공하면, "success", 실패 하면 "error" 가 된다.
+      - "execute service default/xxx.dll" 라고 전송
+         - request 로 수신된 string array에서 "execute service default/xxx.dll" 다음으로, 사용하려는 장비의 device index 값를 나타내는 string 온다.
+         - request 로 수신된 string array에서 세번째 이후에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
+         - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 1번째 문자열)
+         - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
+      -  "execute service 3thpart/xxx.dll" 라고 전송.
+         - request 로 수신된 string array에서 "execute service 3thpart/xxx.dll" 다음으로, 사용하려는 장비의 device index 값를 나타내는 string 온다.
+         - request 로 수신된 string array에서 세번째 이후에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
+         - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 1번째 문자열)
+         - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
+
+         
