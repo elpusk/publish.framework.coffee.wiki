@@ -39,7 +39,8 @@
          - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
 
    1.4. kernel 장비 관련 기능.
-      - "device list device_filter" 라고 전송.
+      - "list device" 라고 전송.
+         - request 로 수신된 string array에서 "list device" 다음으로, device_filter 를 나타내는 string 이 2번째 문자열이 될 수 있다.
          - [[get device list request]] 와 동일 한 기능을 수행 한다.
          - device_filter 는 [[get device list request]] request 의 data_field 와 동일한 형식을 한다.
          - 즉 device_filter "hid#vid_xxxx&pid_yyyy&mi_zz" 나 "usb#vid_xxx&pid_yyyy&mi_zz" 형식이 된다.
@@ -48,3 +49,4 @@
          - 실패하면  [[get device list request]] 와 동일 하게 response 의 data_field 값은 없다.
 
 2. packet_owner 가 장비인 경우
+      - "open device
