@@ -40,6 +40,11 @@ unsigned long n_session
 , void* p_dev  
 );
 `
+
+`
+void __stdcall sd_removed(unsigned long n_session);
+`
+
 - sd_execute 함수는 [[kernel]] 이 execute 명령을 실행 할 때, 호출되는 함수이다.
    - 요청한 execute 명령 시작을 성공하면 1을, 실패하면 0을 반환한다.
    - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, cb 함수를 콜백 할 때 사용 한다.
@@ -62,4 +67,7 @@ unsigned long n_session
    - p_fun_sd_device_cancel 가 null 이 아니면, 내부적으로 p_fun_sd_device_cancel을 호출해서, 실행 중인 device io 도 취소 한다.
    - p_dev 는 p_fun_sd_device_io 를 호출 할때, 첫번째 인자로 사용된다.
    - 취소된 sd_execute 는 콜백 함수 cb 를 n_result 값 0x40000000 를 가지고 호출 하고, 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.( **"cancel"를 service dll 에서 추가 하면 아니아니됨** )
+
+- sd_removed 함수는 어떤 session 이 삭제 될때 coffee manager 에 의해 호출된다. service dll 설계자는 이 때 session 관련 자원을 정리 할 수 있다.
+  - n_session 제거되는 session 의 번호.
 
