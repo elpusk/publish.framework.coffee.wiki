@@ -27,6 +27,7 @@ unsigned long n_result
 
 `int __stdcall sd_execute(
  unsigned long n_session
+, const wchar_t* ps_device_path
 , const type_fun_sd_device_io p_fun_sd_device_io
 , void* p_dev
 , const wchar_t *pss_multistring_parameter
@@ -36,6 +37,7 @@ unsigned long n_result
 
 `int __stdcall sd_cancel(
 unsigned long n_session
+, const wchar_t* ps_device_path
 , const type_fun_sd_device_cancel p_fun_sd_device_cancel
 , void* p_dev  
 );
@@ -48,6 +50,8 @@ void __stdcall sd_removed(unsigned long n_session);
 - sd_execute 함수는 [[kernel]] 이 execute 명령을 실행 할 때, 호출되는 함수이다.
    - 요청한 execute 명령 시작을 성공하면 1을, 실패하면 0을 반환한다.
    - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, cb 함수를 콜백 할 때 사용 한다.
+   - ps_device_path 는 현재 사용하는 장비의 path를 나타내며, path를 사용하지 않는 service 실행의 경우, NULL 이다.
+   - ps_device_path 에서 장비의 기본 정보를 얻을 수 있다.
    - p_fun_sd_device_io 요청한 명령이 어떤 장비를 사용하는 경우, 그 장비 입출력을 지원하는 함수의 포인터이다.
    - p_dev 는 p_fun_sd_device_io 를 호출 할때, 첫번째 인자로 사용된다.
    - pss_multistring_parameter 는 [[kernel]] 에 의해 할당된 버퍼의 주소로, 함수의 파라메타가 [[c언어 multi string]] 형식으로 저장된다.
@@ -64,6 +68,8 @@ void __stdcall sd_removed(unsigned long n_session);
 
 - sd_cancel 함수는 동기적으로 현재 [[kernel]]이 실행 중인 service dll 의 명령을 취소 한다.
    - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, 디버그 용도로 사용된다.
+   - ps_device_path 는 현재 사용하는 장비의 path를 나타내며, path를 사용하지 않는 service 실행의 경우, NULL 이다.
+   - ps_device_path 에서 장비의 기본 정보를 얻을 수 있다.
    - p_fun_sd_device_cancel 가 null 이 아니면, 내부적으로 p_fun_sd_device_cancel을 호출해서, 실행 중인 device io 도 취소 한다.
    - p_dev 는 p_fun_sd_device_io 를 호출 할때, 첫번째 인자로 사용된다.
    - 취소된 sd_execute 는 콜백 함수 cb 를 n_result 값 0x40000000 를 가지고 호출 하고, 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.( **"cancel"를 service dll 에서 추가 하면 아니아니됨** )
