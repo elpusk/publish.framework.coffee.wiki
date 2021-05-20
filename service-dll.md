@@ -7,7 +7,8 @@
 - x86 용 32 비트 dll.
 - 비동기 2 개의 함수를 노출한다. 
 
-프로토타입은 
+
+콜백 함수 프로토타입은
 
 `typedef int(__stdcall* type_fun_sd_device_io)(
 void* p_dev
@@ -18,6 +19,13 @@ void* p_dev
 );`
 
 `typedef int(__stdcall* type_fun_sd_device_cancel)(void* p_dev);`
+
+-  type_fun_sd_device_io 의 리턴값은 1 : 성공, 0 : 현재 진행 중, -1 : 에러
+
+- type_fun_sd_device_cancel 의 리턴값은 1 : 성공, 0 : 에러
+
+
+exported function 프로토타입은 
 
 `typedef int (__stdcall *type_cb_sd_execute)(
 unsigned long n_result
