@@ -21,6 +21,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
      * "L" : [[get device list request]] - 사용 가능한 장비 리스트 얻기.
      * "S" : [[control show request]] - [[coffee_manager.exe]] 를 화면에 표시(data_field - "show"), 또는 숨김(data_field - "hide").
      * "P" : [[device plugged in notification]] - 서버가 새로운 장비가 연결 되었을 때, request_type을 "S"로 해서, 이 값을 모든 클라이언트에게 보냄.
+     * "C" : server( [[coffee_manager.exe]] ) 연결 종료를 위해 javascript library 에서만 사용. 
      * "F" : [[file operation]] - [[coffee_manager.exe 가상 드라이브]]에서 파일 작업을 한다.(v1.6 부터)
      * "A" : ~[[advance operation]] - 확장된 기능을 수행한다.(session 이름 설정, 이름 읽어오기)(v1.8 부터)~
      * "K" : ~[[kernel operation]] - coffee manager 의 [[kernel]] 에게 명령을 전달 한다.(v1.8 부터)~
