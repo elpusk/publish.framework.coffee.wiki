@@ -99,6 +99,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
   - "device_misformat" : 장비 펨웨어 업데이트 요청의 규격에 맞지 않음.
   - "device_subsystem" : coffee manager 의 서부 시스템 실행 중 오류.
   - "device_busy_for_update" : 장비 펨웨어 업데이트 중.
+  - "overflow_buffer" : 송/수신 버퍼의 크기를 초과.(v1.8.1 부터)
 
 # 시스템 이벤트 
   - unplugged in device( 장비 제거 )
