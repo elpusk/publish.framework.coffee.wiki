@@ -45,7 +45,8 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_manager.exe]] : 서버 및 장비 관리자 파일.
   * [[coffee_control.exe]] : [[coffee_manager.exe]] 설정 유틸리티.
   * [[coffee_config.exe]] : 플랫폼 설치, 제거시 사용하는 유틸리티.
-  * [[coffee_service.exe]] : [[coffee_manager.exe]] 릐 실행 상태를 관리하는 서비스 프로그램.
+  * [[coffee_service.exe]] : [[coffee_manager.exe]] 의 실행 상태를 관리하는 서비스 프로그램.
+  * [[cm_boot_manager.exe]] : [[independent bootloader request]] 관련 명령을 처리하는 프로그램.
 * ~%ProgramFiles(x86)%/elpusk/00000006/coffee_manager/service/~ (v1.8 부터)
   * ~엘퍼스크에서 개발된 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 파일들이 저장되는 곳으로 이 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 은 coffee_manager 의 [[kernel]]에 의해 사용자에게 특정 기능을 제공.~
   * ~[[sd_helloworld.dll]] : [[service dll]] 동작을 확인하기 위해 만들어진 테스트용 [[service dll]].~
