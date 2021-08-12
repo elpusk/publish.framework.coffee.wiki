@@ -10,6 +10,7 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
 # 배포 버전에서 설치되는 파일은
 * 실행 파일 - [[coffee_manager.exe]], [[coffee_service.exe]], [[coffee_config.exe]] , [[coffee_control.exe]],[[cm_boot_manager.exe]]
 * 라이브러이 파일 - [[coffee_hlp_cert.dll]], [[coffee_hlp_client.dll]], [[tg_lpu237_dll.dll]], [[cf_bl_elpusk_hid.dll]], [[tg_lpu237_fw.dll]], [[tg_rom.dll]]
+* [[service dll]] 파일 - [[sd_helloworld.dll]]
 * 초기화 파일 - [[coffee_manager.xml]], [[coffee_service.xml]]
 * 인증서 관련 파일 - [[coffee_server.crt]], [[coffee_server.key]]
 * 데이타 파일 - [[device.xml]]
@@ -47,6 +48,7 @@ coffee manager 는 x86 용으로만 만들어 질 것입니다.
   * [[coffee_service.exe]] : [[coffee_manager.exe]] 릐 실행 상태를 관리하는 서비스 프로그램.
 * ~%ProgramFiles(x86)%/elpusk/00000006/coffee_manager/service/~ (v1.8 부터)
   * ~엘퍼스크에서 개발된 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 파일들이 저장되는 곳으로 이 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리) 은 coffee_manager 의 [[kernel]]에 의해 사용자에게 특정 기능을 제공.~
+  * ~[[sd_helloworld.dll]] : [[service dll]] 동작을 확인하기 위해 만들어진 테스트용 [[service dll]].~
 * %ProgramFiles(x86)%/elpusk/00000006/coffee_manager/dll/x86 : 32비트 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리)만
   * [[coffee_hlp_client.dll]] : [[coffee_control.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
   * [[coffee_hlp_cert.dll]] : [[coffee_config.exe]] 에서 사용하는 [dll](https://ko.wikipedia.org/wiki/동적_링크_라이브러리).
