@@ -35,6 +35,7 @@
       -  "execute service 3thpart/xxx.dll" 라고 전송.
          - kernel 은 로드된 [[service dll]] 중, 3thpart/xxx.dll를 찾아 xxx.dll 의 execute 라는 함수를 실행 시킨다.
          - request 로 수신된 string array에서 "execute service 3thpart/xxx.dll" 다음에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
+         - _**execute 함수의 인자값은 [[c언어 multi string]] 형식으로 변환되기 때문에, 인자값의 문자열들 중, 문자가 없는 문자열은 제거되므로, [[service dll]] 프로토콜 설계시 주의 해야한다.**_
          - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 1번째 문자열)
          - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
 
@@ -74,6 +75,7 @@
       -  "execute service 3thpart/xxx.dll" 라고 전송.
          - request 의 device_index 에 사용 할 장비의 device index 값이 온다.
          - request 로 수신된 string array에서 두 번째 이후에 나오는 string 들은 16비트 유니코드의 [[c언어 multi string]] 형식으로 변경해서 execute 함수의 인자값으로 사용된다.
+         - _**execute 함수의 인자값은 [[c언어 multi string]] 형식으로 변환되기 때문에, 인자값의 문자열들 중, 문자가 없는 문자열은 제거되므로, [[service dll]] 프로토콜 설계시 주의 해야한다.**_
          - 요청 사항 처리 실패면 "error" 으로 응답.(이 string 은 응답 string array 의 1번째 문자열)
          - 비동기로 처리된 요청은 나중에 작업이 완료 되면, "success", "cancel" 또는 "error" 로 시작하는 string array 가 클라이언트로 추가 전송 된다.
       - "cancel service default/xxx.dll" 라고 전송
