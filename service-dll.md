@@ -75,6 +75,7 @@ void __stdcall sd_removed(unsigned long n_session);
       - 0x40000000 이면 처리 취소. 이 때 coffee manager 는 pss_multistring_response 에 주어진 string array 앞에 "cancel" 를 추가 해서, 클라이언트에게 송신.( **"cancel"를 service dll 에서 추가 하면 아니아니됨** )
 
 - sd_cancel 함수는 동기적으로 현재 [[kernel]]이 실행 중인 service dll 의 명령을 취소 한다.
+   - 요청한 cancel 명령 시작을 성공하면 1을, 실패하면 0을 반환한다.
    - n_session 는 현재 [[kernel]]이 이 소속되어 있는 session 의 번호로, 디버그 용도로 사용된다.
    - ps_device_path 는 현재 사용하는 장비의 path를 나타내며, path를 사용하지 않는 service 실행의 경우, NULL 이다.
    - ps_device_path 에서 장비의 기본 정보를 얻을 수 있다.
