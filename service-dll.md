@@ -40,7 +40,7 @@ unsigned long n_result
 , void* p_dev
 , const wchar_t *pss_multistring_parameter
 , size_t n_multistring_parameter_byte_unit
-, const type_cb_execute cb
+, const type_cb_sd_execute cb
 , void *p_user);`
 
 `int __stdcall sd_cancel(
