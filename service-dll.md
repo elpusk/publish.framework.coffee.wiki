@@ -64,9 +64,9 @@ void __stdcall sd_removed(unsigned long n_session);
    - p_dev 는 p_fun_sd_device_io 를 호출 할때, 첫번째 인자로 사용된다.
    - pss_multistring_parameter 는 [[kernel]] 에 의해 할당된 버퍼의 주소로, 함수의 파라메타가 [[c언어 multi string]] 형식으로 저장된다.
    - n_multistring_parameter_byte_unit 는 pss_multistring_parameter 버퍼의 크기를 바이트 단위로 나타낸다.
-   - cb 는 execute 함수가 비동기적으로 처리 될 때, 처리가 종료 되면, 호출되는 콜백 함수.
-   - cb 의 pss_multistring_response 는 cb 가 콜백 될 때, 응답으로 주어지는  [[c언어 multi string]] 형식의 값이다.
-   - cb 의 n_session 는 session 번호로, coffee manager 가 제공한 값을 service dll 은 그냥 cb 호출시 제공한다.
+   - cb 는 execute 함수가 비동기적으로 처리 될 때, 처리가 종료 되면, 사용자가 호출해야 하는 콜백 함수.
+   - cb 의 pss_multistring_response 는 cb 를 사용자가 호출 할때, 응답으로 주어야하는  [[c언어 multi string]] 형식의 값이다.
+   - cb 의 n_session 는 session 번호로, coffee manager 가 제공한 값을 service dll 은 그냥 사용자가 cb 호출시 제공한다.
    - n_session 는 cb 의 n_session 과 동일 한 값으로 service dll 은 coffee manager 가 제공한 값을 그냥 cb 호출시 제공한다.
    - p_user 는 콜백 함수 cb 가 실행 될 때 , 네번째 파라메타로 주어지는 값으로 사용자가 결정한다.
    - 콜백 함수 cb 가 호출될 때, 첫 인자로 주어지는 unsigned long n_result 의 값은
