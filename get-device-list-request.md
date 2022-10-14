@@ -23,14 +23,15 @@
       * 이 명령에서는 0
     - data_field_type : string 타입, data_field 의 값의 데이타 형식.
       * "S" : data_field 값은 string array.
-    - data_field : string array 로 
-      * 각 문자열 - "hid#vid_xxxx&pid_yyyy&mi_zz" : PC에 연결된 장비 중, usb vid, pid 가 등록된 장비 이고,  HID class 이고 vid 가 16진수로 xxxx, pid 가 16진수로 yyyy, interface 번호가 16진수로 zz 인 장비의 path 만 얻는다. 예) HID 장비로 vid 0x134b, pid 0x0206, interface 0x01 은 장비 목록을 얻기 위해서 data field 는 "hid#vid_134b&pid_0206&mi_01" 이다.
-      * 만약 1번째 문자열이 "lpu200" 이면 lpu237, lpu-207, lpu208 또는 lpu-208d 라는 특수 장비를 filtering 하게된다.
-      * 만약 1번째 문자열이 "lpu200" 이면 2번째 문자열은 특수장비에 속하는 하위 component 를 filtering 하는데 사용된다. 현재는  1번째 문자열이 "lpu200" 일때, 가능한 2번째 문자열은 "msr", "scr0" ~ "scr7", "pcd", "ibutton", "switch0" ~ "switch3" 이다.
-      * winusb 드라이버를 사용하는 장비의 경우, class 명을 "usb" 로 한다.예) winusb 장비로 vid 0x134b, pid 0x0206, interface 0x01 은 장비 목록을 얻기 위해서 data field 는 "usb#vid_134b&pid_0206&mi_01" 이다.
+    - data_field : string array 로 반환할 장비 path list에 대한 filter 역할을 한다.
+      * 각 문자열은 hid 드라이버를 사용하는 [[primitive device type]]의 경우에는 "hid#vid_xxxx&pid_yyyy&mi_zz" 형식, winusb 드라이버를 사용하는 [[primitive device type]]의 경우에는 "usb#vid_xxxx&pid_yyyy&mi_zz" 형식이며, [[composite device type]]의 경우에는 1번째 문자열은 장비명, 2번째 문자열은 sub component명이다.
+      * 각 문자열이 "hid#vid_xxxx&pid_yyyy&mi_zz" 형식인 경우 : PC에 연결된 장비 중, usb vid, pid 가 등록된 장비 이고,  HID class 이고 vid 가 16진수로 xxxx, pid 가 16진수로 yyyy, interface 번호가 16진수로 zz 인 장비의 path 만 얻는다. 예) HID 장비로 vid 0x134b, pid 0x0206, interface 0x01 은 장비 목록을 얻기 위해서 data field 는 "hid#vid_134b&pid_0206&mi_01" 이다.
+      * "usb#vid_xxxx&pid_yyyy&mi_zz" 형식인 경우 : winusb 드라이버를 사용하는 장비로, class 명을 "usb" 로 한다.예) winusb 장비로 vid 0x134b, pid 0x0206, interface 0x01 은 장비 목록을 얻기 위해서 data field 는 "usb#vid_134b&pid_0206&mi_01" 이다.
       * mi가 생략되면, class, vid, pid 조건에 맞는 장비 모두를 나타낸다.
       * mi, pid 가 생략 되면, class, vid 조건에 맞는 장비 모두를 나타낸다.
       * ~"bootloader" , "elpusk", "hid" 3개의 string array 가 오면, 현재 연결된 [[elpusk hid bootloader]] 의 path 를 반환한다.~
+      * composite device 인 lpu200의 경우 : 1번째 문자열은 "lpu200" 로 lpu237, lpu-207, lpu208 또는 lpu-208d 라는 특수 장비를 filtering 하게된다.
+      * composite device 인 lpu200의 경우 : 2번째 문자열은 특수장비에 속하는 하위 component 를 filtering 하는데 사용된다. 현재는  1번째 문자열이 "lpu200" 일때, 가능한 2번째 문자열은 "msr", "scr0" ~ "scr7", "pcd", "ibutton", "switch0" ~ "switch3" 이다.
 
   * **클라이언트 수신**
     - request_type : string 타입, 전송 방향.
