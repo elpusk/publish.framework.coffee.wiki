@@ -55,5 +55,6 @@
     - data_field_type : string 타입, data_field 의 값의 데이타 형식.
       * "S" : data_field 값은 string array.
     - data_field : string array 로 
-      * 실행 성공하면 : path 를 string array 형태로 전송.
+      * 실행 성공하면 : path 를 string array 형태로 전송. [[composite device type]] request에 대해서는 [[primitive device type]] path 뒤에 "&" 와 sub component 이름이 추가된 형태의 path가 된다.
       * 실행 실패하면 : 이 필드 값은 없다.
+      * composite device 인 lpu200의 경우, request의 data field에 2번째 문자열이 없으면: 성공시, "hid#vid_xxxx&pid_yyyy&mi_zz&msr", "hid#vid_xxxx&pid_yyyy&mi_zz&scr0","hid#vid_xxxx&pid_yyyy&mi_zz&scr1","hid#vid_xxxx&pid_yyyy&mi_zz&scr2","hid#vid_xxxx&pid_yyyy&mi_zz&scr3","hid#vid_xxxx&pid_yyyy&mi_zz&scr4", "hid#vid_xxxx&pid_yyyy&mi_zz&scr5", "hid#vid_xxxx&pid_yyyy&mi_zz&scr6", "hid#vid_xxxx&pid_yyyy&mi_zz&scr7", "hid#vid_xxxx&pid_yyyy&mi_zz&pcd", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich0", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich1", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich2", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich3" 가 된다.
