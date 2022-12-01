@@ -30,8 +30,8 @@
       * mi가 생략되면, class, vid, pid 조건에 맞는 장비 모두를 나타낸다.
       * mi, pid 가 생략 되면, class, vid 조건에 맞는 장비 모두를 나타낸다.
       * ~"bootloader" , "elpusk", "hid" 3개의 string array 가 오면, 현재 연결된 [[elpusk hid bootloader]] 의 path 를 반환한다.~
-      * composite device 인 lpu200의 경우 : 1번째 문자열은 "lpu200" 로 lpu237, lpu-207, lpu208 또는 lpu-208d 라는 특수 장비를 filtering 하게된다.
-      * composite device 인 lpu200의 경우 : 2번째 문자열은 특수장비에 속하는 하위 component 를 filtering 하는데 사용된다. 현재는  1번째 문자열이 "lpu200" 일때, 가능한 2번째 문자열은 "msr", "scr0" ~ "scr3", "pcd", "ibutton", "switch0" ~ "switch3" 이다.
+      * [[composite device type]] 인 lpu200의 경우 : 1번째 문자열은 "lpu200" 로 lpu237, lpu-207, lpu208 또는 lpu-208d 라는 특수 장비를 filtering 하게된다.
+      * [[composite device type]] 인 lpu200의 경우 : 2번째 문자열은 특수장비에 속하는 하위 component 를 filtering 하는데 사용된다. 현재는  1번째 문자열이 "lpu200" 일때, 가능한 2번째 문자열은 "msr", "scr0", "ibutton", "switch0" 이다.
 
   * **클라이언트 수신**
     - request_type : string 타입, 전송 방향.
@@ -57,4 +57,4 @@
     - data_field : string array 로 
       * 실행 성공하면 : path 를 string array 형태로 전송. [[composite device type]] request에 대해서는 [[primitive device type]] path 뒤에 "&" 와 sub component 이름이 추가된 형태의 path가 된다.
       * 실행 실패하면 : 이 필드 값은 없다.
-      * composite device 인 lpu200의 경우, request의 data field에 2번째 문자열이 없으면: 성공시, "hid#vid_xxxx&pid_yyyy&mi_zz&msr", "hid#vid_xxxx&pid_yyyy&mi_zz&scr0","hid#vid_xxxx&pid_yyyy&mi_zz&scr1","hid#vid_xxxx&pid_yyyy&mi_zz&scr2","hid#vid_xxxx&pid_yyyy&mi_zz&scr3", "hid#vid_xxxx&pid_yyyy&mi_zz&pcd", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich0", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich1", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich2", "hid#vid_xxxx&pid_yyyy&mi_zz&swtich3" 가 된다.
+      * [[composite device type]] 인 lpu200의 경우, request의 data field에 2번째 문자열이 없으면: 성공시, "hid#vid_xxxx&pid_yyyy&mi_zz{...}&msr", "hid#vid_xxxx&pid_yyyy&mi_zz{...}&scr0", "hid#vid_xxxx&pid_yyyy&mi_zz{...}&swtich0" 가 된다.
