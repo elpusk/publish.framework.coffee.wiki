@@ -159,3 +159,10 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
     *  릴리즈 모드에서는 "%ProgramData%\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key"
     *  디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key" 에 있는 것을 사용 한다.
 
+# 소스 파일들
+*  coffee_manager.h & coffee_manager.cpp
+    * CcoffeemanagerApp MFC class.
+    * CcoffeemanagerDlg main dialog 를 생성하는 CWinApp 의 자식.
+    * 단일 instance 보장을 위한 name event 생성.
+    * 초기화 파일를 읽고 설정.(log 설정 포함)
+
