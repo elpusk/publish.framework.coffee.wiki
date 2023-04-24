@@ -164,5 +164,25 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
     * CcoffeemanagerApp MFC class.
     * CcoffeemanagerDlg main dialog 를 생성하는 CWinApp 의 자식.
     * 단일 instance 보장을 위한 name event 생성.
-    * 초기화 파일를 읽고 설정.(log 설정 포함)
+    * 초기화 파일에서 설정 로드 후, log 설정.
 
+*  coffee_managerDlg.h & coffee_managerDlg.cpp
+    * CcoffeemanagerDlg MFC class.
+    * main dialog 로 CDialogEx 의 자식
+    * 생성자 - 초기 설정에 따라 websocket 서버 설정. 가상 드라이브 폴더 초기화.
+    * 모든 page 추가 및 제거 요청 처리.
+    * OnInitDialog()
+       * command lind argments 설정.( virtual & realcert option )
+       * main page, device page 생성. tab 에 등
+       * device filter file 읽고, device filter 설정.
+       * ct_universal_dev_manager 초기화 및 device plug in/out event callback 설정.
+       * ccontroller 생성 및 ccontroller 에 main page 등록.
+       * websocket 서버 생성 및 실행.
+       * timer 실행.
+       * firmware update를 위한 ccontrol_update hidden 으로 생성.
+       * setup compete nameed event signal.
+    * OnTimer()
+       * service 의 프로그램 종료 요청 검사 및 종료 WM_CLOSE post.
+    * OnDestroy()
+       * ct_universal_dev_manager 종료.
+       * 모든 page 종료.
