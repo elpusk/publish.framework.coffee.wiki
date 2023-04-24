@@ -186,3 +186,17 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
     * OnDestroy()
        * ct_universal_dev_manager 종료.
        * 모든 page 종료.
+
+
+*  cserver.h & cserver.cpp
+    * cserver singleton class.
+    * websocket 서버의 boost library 종속성을 제거하기 위한 layer class.( 향후 websocket library 변경 대응 )
+    * websocket 서버 시작, 중지, event callback 함수 제공.
+    * websocket 서버 실행을 위한 thread 제공.( single thread )
+    * websocket IO 함수 제공.
+    * 생성자 - websocket 서버 event callback 함수 설정.(_cb_svr_handshake(), _cb_svr_accept(), _cb_svr_close(), _cb_svr_read(), _cb_svr_write())
+    * start()
+       * websocket 서버 생성, 시작.
+    * stop()
+       * websocket 서버 중단, 제거.
+
