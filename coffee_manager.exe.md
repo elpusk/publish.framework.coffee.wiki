@@ -160,43 +160,55 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
     *  디버그 모드에서는 "..\\ProgramData\\elpusk\\00000006\\coffee_manager\\data\\server\\coffee_server.key" 에 있는 것을 사용 한다.
 
 # 소스 파일들
-*  coffee_manager.h & coffee_manager.cpp
-    * CcoffeemanagerApp MFC class.
-    * CcoffeemanagerDlg main dialog 를 생성하는 CWinApp 의 자식.
-    * 단일 instance 보장을 위한 name event 생성.
-    * 초기화 파일에서 설정 로드 후, log 설정.
+## coffee_manager.h & coffee_manager.cpp
+* CcoffeemanagerApp MFC class.
+* CcoffeemanagerDlg main dialog 를 생성하는 CWinApp 의 자식.
+* 단일 instance 보장을 위한 name event 생성.
+* 초기화 파일에서 설정 로드 후, log 설정.
 
-*  coffee_managerDlg.h & coffee_managerDlg.cpp
-    * CcoffeemanagerDlg MFC class.
-    * main dialog 로 CDialogEx 의 자식
-    * 생성자 - 초기 설정에 따라 websocket 서버 설정. 가상 드라이브 폴더 초기화.
-    * 모든 page 추가 및 제거 요청 처리.
-    * OnInitDialog()
-       * command lind argments 설정.( virtual & realcert option )
-       * main page, device page 생성. tab 에 등
-       * device filter file 읽고, device filter 설정.
-       * ct_universal_dev_manager 초기화 및 device plug in/out event callback 설정.
-       * ccontroller 생성 및 ccontroller 에 main page 등록.
-       * websocket 서버 생성 및 실행.
-       * timer 실행.
-       * firmware update를 위한 ccontrol_update hidden 으로 생성.
-       * setup compete nameed event signal.
-    * OnTimer()
-       * service 의 프로그램 종료 요청 검사 및 종료 WM_CLOSE post.
-    * OnDestroy()
-       * ct_universal_dev_manager 종료.
-       * 모든 page 종료.
+## coffee_managerDlg.h & coffee_managerDlg.cpp
+* CcoffeemanagerDlg MFC class.
+* main dialog 로 CDialogEx 의 자식
+* 생성자 - 초기 설정에 따라 websocket 서버 설정. 가상 드라이브 폴더 초기화.
+* 모든 page 추가 및 제거 요청 처리.
+* OnInitDialog()
+   * command lind argments 설정.( virtual & realcert option )
+   * main page, device page 생성. tab 에 등
+   * device filter file 읽고, device filter 설정.
+   * ct_universal_dev_manager 초기화 및 device plug in/out event callback 설정.
+   * ccontroller 생성 및 ccontroller 에 main page 등록.
+   * websocket 서버 생성 및 실행.
+   * timer 실행.
+   * firmware update를 위한 ccontrol_update hidden 으로 생성.
+   * setup compete nameed event signal.
+* OnTimer()
+   * service 의 프로그램 종료 요청 검사 및 종료 WM_CLOSE post.
+* OnDestroy()
+   * ct_universal_dev_manager 종료.
+   * 모든 page 종료.
+
+## cserver.h & cserver.cpp
+* cserver singleton class.
+* websocket 서버의 boost library 종속성을 제거하기 위한 layer class.( 향후 websocket library 변경 대응 )
+* websocket 서버 시작, 중지, event callback 함수 제공.
+* websocket 서버 실행을 위한 thread 제공.( single thread )
+* websocket IO 함수 제공.
+* 생성자 - websocket 서버 event callback 함수 설정.(_cb_svr_handshake(), _cb_svr_accept(), _cb_svr_close(), _cb_svr_read(), _cb_svr_write())
+* start() - websocket 서버 생성, 시작.
+* stop() - websocket 서버 중단, 제거.
+
+## ccontroller.h & ccontroller.cpp
+* ccontroller singleton class.
+* 전역적으로 device manager, websocket server 와 각 device page 연결 데이터 제공.
+   * 각 session 과 session name map.
+   * main page에 대한 pointer.
+   * 각 device 와 해당 device page map.
+   * 각 session 과 해당 device index set ( 하나의 session 에서 다수의 device 를 사용 가능)
+* session 생성 시, 필요한 session 번호 생성.
+* close_all_device_of_session() - 특정 session에서 사용하는 모든 device를 close.
+* push_request_to_client()
+   * 특정 websocket client 요청을 해당 page( main or 각 device page )의 작업 queue 에 추가.
+* display() - main page display queue 에 표시 할 메시지 추가.
 
 
-*  cserver.h & cserver.cpp
-    * cserver singleton class.
-    * websocket 서버의 boost library 종속성을 제거하기 위한 layer class.( 향후 websocket library 변경 대응 )
-    * websocket 서버 시작, 중지, event callback 함수 제공.
-    * websocket 서버 실행을 위한 thread 제공.( single thread )
-    * websocket IO 함수 제공.
-    * 생성자 - websocket 서버 event callback 함수 설정.(_cb_svr_handshake(), _cb_svr_accept(), _cb_svr_close(), _cb_svr_read(), _cb_svr_write())
-    * start()
-       * websocket 서버 생성, 시작.
-    * stop()
-       * websocket 서버 중단, 제거.
 
