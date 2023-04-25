@@ -210,5 +210,11 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
    * 특정 websocket client 요청을 해당 page( main or 각 device page )의 작업 queue 에 추가.
 * display() - main page display queue 에 표시 할 메시지 추가.
 
+## ccontrol_update.h & ccontrol_update.cpp
+* ccontrol_update singleton class.
+* firmware update dialog( cupdateDlg class )를 modaless type으로 만들기 위한 class
+* modaless 를 위한 thread 제공.
+* cupdateDlg dialog 생성, 삭제.
+* firmware update 는 단일 실행 지원.(항상 firmware update는 1개씩만 실행 가능)
 
 
