@@ -217,4 +217,9 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
 * cupdateDlg dialog 생성, 삭제.
 * firmware update 는 단일 실행 지원.(항상 firmware update는 1개씩만 실행 가능)
 
+## cupdateDlg.h & cupdateDlg.cpp
+* cupdateDlg MFC class로 CDialog 의 자식.
+* ccontrol_update 의 member 로만 사용.
+* firmware update 시, 진행 상태를 표시하기 위한 dialog class.
+
 
