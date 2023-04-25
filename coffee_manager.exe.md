@@ -237,6 +237,16 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
 * get_bootloader()
    * parameter 로 주어진 session index 에 해당하는 hal_bootloader instance pointer 를 얻음.( 없으면 생성함 )
 
+## ct_dev_manager.h
+* code_tools library class 중 하나.
+* ct_dev_manager singleton class.
+* 각 device type 을 관리하는 manager. 각 type 마다 고유의 manager instance 생성.
+* 현재 지원하는 device type은 vendor defined HID, winusb.
+* 각 device 를 위한 ct_dev의 자식 class 생성 및 제거.
+
+
+
+
 
 
 
