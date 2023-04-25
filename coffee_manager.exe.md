@@ -186,6 +186,7 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
 * OnDestroy()
    * ct_universal_dev_manager 종료.
    * 모든 page 종료.
+* _callback_check_device() - device plug in / out 또는 firmware update 종료 시, ct_universal_dev_manager에 의해 호출되는 callback.
 
 ## cserver.h & cserver.cpp
 * cserver singleton class.
@@ -221,5 +222,18 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
 * cupdateDlg MFC class로 CDialog 의 자식.
 * ccontrol_update 의 member 로만 사용.
 * firmware update 시, 진행 상태를 표시하기 위한 dialog class.
+
+## ct_universal_dev_manager.h
+* code_tools library class 중 하나.
+* ct_universal_dev_manager singleton class.
+* 설정된 devices 의 plug in, out 데이터를 관리.
+* 주기적 device plug in, out 감시하기 위한 worker thread 사용.
+* device plug in, out 에 변경이 생기면, CcoffeemanagerDlg 에서 제공하는 callback 함수 호출.
+* 장비 독립 bootloader(ct_hal_bootloader) pointer 보관.
+* device path 에 연결된 ct_async_dev instance map.
+* get_bootloader()
+   * parameter 로 주어진 session index 에 해당하는 hal_bootloader instance pointer 를 얻음.( 없으면 생성함 )
+
+
 
 
