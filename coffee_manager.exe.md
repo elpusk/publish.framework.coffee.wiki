@@ -226,11 +226,14 @@ coffee manager 의 server 와 device manager 기능을 담당하는 프로세서
 ## ct_universal_dev_manager.h
 * code_tools library class 중 하나.
 * ct_universal_dev_manager singleton class.
-* 설정된 devices 의 plug in, out 데이터를 관리.
+* 설정된 **모든** devices 의 plug in, out 데이터를 관리.
 * 주기적 device plug in, out 감시하기 위한 worker thread 사용.
 * device plug in, out 에 변경이 생기면, CcoffeemanagerDlg 에서 제공하는 callback 함수 호출.
 * 장비 독립 bootloader(ct_hal_bootloader) pointer 보관.
-* device path 에 연결된 ct_async_dev instance map.
+* device path 에 연결된 ct_async_dev instance map. 
+* 새로운 장비가 연결되면 그 장비를 위한 ct_async_dev 자동 생성.
+* 장비가 제거되면, 그 장비를 위한 ct_async_dev 자동 제거.
+* 내부에서 각 device type 의 ct_dev_manager를 사용.
 * get_bootloader()
    * parameter 로 주어진 session index 에 해당하는 hal_bootloader instance pointer 를 얻음.( 없으면 생성함 )
 
