@@ -22,9 +22,10 @@
       * HID 아닌 사용자 정의 USB 장비에서는 장비에게 송신 할 pipe 번호.
       * 이 명령에서는 0
     - data_field_type : string 타입, data_field 의 값의 데이타 형식.
-      * "S" : data_field 값은 string
+      * "S" : data_field 값은 string 는 특수 장비(lpu237 ibutton)의 경우 string array.
     - data_field : string로 
-      * 사용하려는 장비의 path
+      * 사용하려는 장비의 path( string array의 경우는 첫째 인자)
+      * 특수 장비(lpu237 ibutton)의 경우, 두 번째 인자가  "share" 이면, 다수의 클라이언트가 장비 수신을 공유하는 shared mode로 열기 시도.
 
   * **클라이언트 수신**
     - request_type : string 타입, 전송 방향.
